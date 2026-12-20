@@ -85,8 +85,8 @@ g.hl{filter:drop-shadow(0 0 2px #dc2626) drop-shadow(0 0 5px #dc2626)}g.hl text{
 #pv{position:fixed;left:10px;width:min(480px,calc(100vw - 20px));max-height:calc(100vh - 20px);overflow:auto;background:var(--card);border:2px solid #dc2626;border-radius:8px;padding:6px 8px;z-index:60;display:none;box-shadow:0 4px 16px rgba(0,0,0,.35)}
 .pvh{display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:4px}.pvh span{color:var(--mut);flex:1}.pvh button{border:1px solid var(--bd);background:var(--bg);border-radius:6px;padding:0 8px;font-size:12px;color:var(--tx)}
 #bk{position:fixed;right:12px;bottom:12px;z-index:70;display:none;background:#dc2626;color:#fff;border:0;border-radius:99px;padding:8px 16px;font-size:14px;box-shadow:0 3px 12px rgba(0,0,0,.4);cursor:pointer}
-#pin{position:fixed;top:8px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 16px);z-index:80;display:none;align-items:center;gap:8px;background:#dc2626;color:#fff;border-radius:10px;padding:6px 8px 6px 12px;font-size:14px;box-shadow:0 3px 14px rgba(0,0,0,.4)}
-#pin button{border:1px solid #fff;background:transparent;color:#fff;border-radius:99px;padding:2px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+#pin{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;margin:0 auto;max-width:560px;z-index:80;display:none;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-left:6px solid #dc2626;border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.35)}#pin #ptx{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}#pin #ptx .pl{display:inline-block;background:#dc2626;color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px}#pin #ptx b{font-size:16px}#pin #ptx .pd{display:block;color:var(--mut);font-size:14px}
+#pin button{border:1px solid var(--bd);background:var(--rn);color:var(--tx);border-radius:99px;padding:5px 14px;font-size:14px;min-height:34px;cursor:pointer;white-space:nowrap}#pin #pb{flex:1 1 auto}#mtools{flex-wrap:wrap}#mtools .btn{min-width:96px}#mpress.sheet{position:fixed;left:8px;right:8px;margin:0 auto;max-width:560px;bottom:170px;max-height:52vh;z-index:30;background:var(--card);border:2px solid #7c3aed;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.45);flex-direction:column;flex-wrap:nowrap;gap:0;align-items:stretch;overflow:hidden}#mpress .sh-h{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid var(--bd)}#mpress .sh-h b{font-size:15px}#mpress .sh-b{flex:1 1 auto;min-height:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;align-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 10px 10px}#mpress.sheet .btn{min-height:40px;font-size:14px;padding:6px 14px}
 g.pin{filter:drop-shadow(0 0 3px #dc2626) drop-shadow(0 0 8px #dc2626);animation:pg 1s infinite}g.pin text{fill:#dc2626;font-weight:700;font-size:18px}g.pin .sy,g.pin line{stroke:#dc2626!important;stroke-width:3.5}g.pin circle.dn{fill:#dc2626}
 @keyframes pg{50%{opacity:.5}}.di.pin,button.pin,.e.pin{outline:3px solid #dc2626;outline-offset:2px}
 </style>
@@ -100,7 +100,7 @@ g.pin{filter:drop-shadow(0 0 3px #dc2626) drop-shadow(0 0 8px #dc2626);animation
 </div>
 <div id="right">
  <div class="card"><div class="sym" id="sym"></div><div class="dots" id="chips"></div></div>
- <div class="card" id="mcard"><div class="meter"><div><div class="m">紅棒 / 黑棒</div><div id="probe"></div></div><div id="mtools"><button class="btn" id="bPause"></button><button class="btn" id="bOhm"></button></div><div id="mpress"></div><div class="read" id="read">---</div><button class="btn" id="bT">黑棒接 T</button><button class="btn" id="bClr">清除</button></div><div class="m" id="cnt"></div></div>
+ <div class="card" id="mcard"><div class="meter"><div><div class="m">紅棒 / 黑棒</div><div id="probe"></div></div><div id="mtools"><button class="btn" id="bPause"></button><button class="btn" id="bOhm"></button><button class="btn" id="bPanel" style="display:none"></button></div><div id="mpress"></div><div class="read" id="read">---</div><button class="btn" id="bT">黑棒接 T</button><button class="btn" id="bClr">清除</button></div><div class="m" id="cnt"></div></div>
  <div class="card"><div id="q"></div><div id="ex"></div><div class="m" id="score" style="margin-top:6px"></div></div>
 </div></div>
 <script>
@@ -498,7 +498,7 @@ $('px').onclick=unpin;$('pb').onclick=()=>{scrollTo({top:backY,behavior:'smooth'
 new MutationObserver(unpin).observe($('ckt'),{childList:true});
 document.addEventListener('click',e=>{const t=e.target.closest('tr[data-loc]');if(!t||t.closest('#ckt'))return;const k=t.dataset.loc,all=here(k),f=all[0];if(!f)return;
  unpin();backY=scrollY;all.forEach(x=>x.classList.add('pin'));pv.style.display='none';
- const c=t.cells;$('ptx').textContent='標示中：'+(c[0]?c[0].textContent:k)+(c[2]?'　'+c[2].textContent:'');pin.style.display='flex';f.scrollIntoView({block:'center',behavior:'smooth'})});
+ const c=t.cells;{const p=$('ptx'),n1=c[0]?c[0].textContent:k,n2=c[2]?c[2].textContent:'';p.textContent='';const a=document.createElement('span');a.className='pl';a.textContent='標示中';const b=document.createElement('b');b.textContent=n1;p.append(a,b);if(n2){const d=document.createElement('span');d.className='pd';d.textContent=n2;p.append(d)}}pin.style.display='flex';f.scrollIntoView({block:'center',behavior:'smooth'})});
 // ---- 保護測試台(往復式主機)：現場條件 → 保護接點 → 沿用原本的網路表模擬 ----
 const LABDEV=[['DH','63D高壓',(c,s)=>c.hp>=s.hp,1],['DL','63D低壓',(c,s)=>c.lp<=s.lp,0],['LP','63L泵集低壓',(c,s)=>c.lp<=s.l63,0],['OT','63Q油壓(H加熱後動作)',(c,s)=>LAB.tm.h>=s.hd||(!!LAB.lat.OT&&LAB.tm.h>s.hd*.5),1],['W26','26W防凍',(c,s)=>c.wt<=s.fr,0],['O1','51C1過載',(c,s)=>c.cur>=s.cur,1],['O2','51C2過載',(c,s)=>c.cur>=s.cur,1],['O49','49C內置保護',c=>c.t49,0]];
 const LDN=Object.fromEntries(LABDEV.map(d=>[d[0],d[1]])),LDM=Object.fromEntries(LABDEV.map(d=>[d[0],d[3]]));
@@ -831,21 +831,26 @@ function togglePause(){LPAUSE=!LPAUSE;snd('tick');syncTools()}
 const shortBtn=t=>{t=t.replace(/\(.*$/,'').trim();let m=t.match(/^(ON|OFF)\s*(.*?)\s*(停止鈕|啟動鈕|按鈕|鈕)?$/);if(m)return (m[2]||'主機')+' '+m[1];
  return t.replace(/^(\S+)\s*(緊急停止)開關$/,'$1 $2').replace(/^(PB 泵集旁路)開關$/,'$1').replace(/\s*按鈕$/,'').replace(/異常計時線圈$/,'異常計時').replace(/^(\D+?)(88[A-Z]{2})$/,'$1 $2')};
 function lockInert(){const off=st.area==='bench'&&ohmOn()&&st.sec==='main';document.querySelectorAll('#q [data-lab="boot"],#q [data-lab="sCP"],#q [data-lab="sWP"],#q [data-lab="sAH"]').forEach(b=>{b.disabled=off;b.title=off?'斷電量測中：這個操作不會改變歐姆量測結果，請先關閉歐姆檔':''})}
+let SHEET=false;const narrow=()=>!!(window.matchMedia&&matchMedia('(max-width:820px)').matches);
+function posSheet(){const mp=$('mpress');if(!mp.classList.contains('sheet'))return;mp.style.bottom=Math.round($('mcard').getBoundingClientRect().height+14+(parseFloat(getComputedStyle(document.documentElement).paddingBottom)||0))+'px'}
 function syncTools(){lockInert();const bn=st.area==='bench',show=bn&&st.sec!=='spm';
  $('mtools').style.display=show?'flex':'none';$('mcard').classList.toggle('ohm',show&&OHM);
  document.body.classList.toggle('paused',bn&&LPAUSE);
- $('bPause').textContent=LPAUSE?'▶ 繼續(空白鍵)':'⏸ 暫停(空白鍵)';$('bPause').className='btn'+(LPAUSE?' hot':'');
- $('bOhm').textContent='Ω 歐姆檔(斷電)：'+(OHM?'開':'關');$('bOhm').className='btn'+(OHM?' ohm':'');
- if(OHSEC!==st.sec||!(show&&OHM)){OHP.clear();OHSEC=st.sec}
+ $('bPause').textContent=narrow()?(LPAUSE?'▶ 繼續':'⏸ 暫停'):(LPAUSE?'▶ 繼續(空白鍵)':'⏸ 暫停(空白鍵)');$('bPause').className='btn'+(LPAUSE?' hot':'');
+ $('bOhm').textContent=(narrow()?'Ω 歐姆檔：':'Ω 歐姆檔(斷電)：')+(OHM?'開':'關');$('bOhm').className='btn'+(OHM?' ohm':'');
+ if(OHSEC!==st.sec||!(show&&OHM)){OHP.clear();OHSEC=st.sec;SHEET=false}
  document.querySelectorAll('[data-lab]').forEach(b=>{const k=ohmOn()?ohmKey(b):null;if(k)b.classList.toggle('on',OHP.has(k))});
- const mp=$('mpress');if(show&&OHM){const it=ohmItems(),nm1=id=>SHOW[id]||byId[id][1],pd=id=>id==='EMG'?!!LAB.emg:id==='PB'?!!LAB.pb:OHP.has(id),ch=(id,t)=>`<button class="btn ${pd(id)?'pr':''}" aria-pressed="${pd(id)}" data-oh="${id}">${t}</button>`;
-  mp.style.display='flex';mp.innerHTML='<details class="m"><summary>斷電量測說明</summary>預設按鈕未按、接觸器釋放。<br>可按下按鈕，或手壓接觸器(用手把接觸器壓下去，接點會跟著動作)。<br>要檢查「輔助接點(常開)是否真的會閉合」，要靠手壓接觸器。</details>'
+ const mp=$('mpress'),bp=$('bPanel');if(show&&OHM){const it=ohmItems(),nm1=id=>SHOW[id]||byId[id][1],pd=id=>id==='EMG'?!!LAB.emg:id==='PB'?!!LAB.pb:OHP.has(id),ch=(id,t)=>`<button class="btn ${pd(id)?'pr':''}" aria-pressed="${pd(id)}" data-oh="${id}">${t}</button>`;
+  const body='<details class="m"><summary>斷電量測說明</summary>預設按鈕未按、接觸器釋放。<br>可按下按鈕，或手壓接觸器(用手把接觸器壓下去，接點會跟著動作)。<br>要檢查「輔助接點(常開)是否真的會閉合」，要靠手壓接觸器。</details>'
    +(it.b.length?'<span class="g">按鈕</span>'+it.b.map(id=>ch(id,shortBtn(byId[id][1]))).join(''):'')
    +(it.r.length?'<span class="g">手壓接觸器</span>'+it.r.map(id=>ch(id,shortBtn(nm1(id)))).join(''):'')
    +(it.t.length?'<span class="g">計時電驛(強制動作，模擬)</span>'+it.t.map(id=>ch(id,shortBtn(nm1(id)))).join(''):'')
-   +`<i class="br"></i><button class="btn rel" data-oh="*" ${OHP.size||LAB.emg||LAB.pb?'':'disabled'}>全部放開</button>`}else{mp.style.display='none';mp.innerHTML=''}}
-$('mpress').onclick=e=>{const t=e.target.closest('[data-oh]');if(!t)return;const id=t.dataset.oh;if(id==='*'){OHP.clear();if(LAB.emg)labEl('EMG');if(LAB.pb)labEl('PB')}else if(id==='EMG'||id==='PB')labEl(id);else if(OHP.has(id))OHP.delete(id);else OHP.add(id);snd('tick');draw()};
-$('bPause').onclick=togglePause;$('bOhm').onclick=()=>{OHM=!OHM;snd('tick');draw()};
+   +`<i class="br"></i><button class="btn rel" data-oh="*" ${OHP.size||LAB.emg||LAB.pb?'':'disabled'}>全部放開</button>`;
+  if(narrow()){const cnt=OHP.size+(LAB.emg?1:0)+(LAB.pb?1:0);mp.className='sheet';mp.style.display=SHEET?'flex':'none';mp.innerHTML='<div class="sh-h"><b>按壓／手壓接觸器／計時電驛</b><button class="btn" data-sheet="0">完成</button></div><div class="sh-b">'+body+'</div>';bp.style.display='';bp.textContent='🔧 按壓操作'+(cnt?'（已按 '+cnt+'）':'');bp.className='btn'+(cnt?' pr':'');posSheet()}
+  else{mp.className='';mp.style.display='flex';mp.innerHTML=body;bp.style.display='none'}
+}else{mp.className='';mp.style.display='none';mp.innerHTML='';bp.style.display='none';SHEET=false}}
+$('mpress').onclick=e=>{if(e.target.closest('[data-sheet]')){SHEET=false;draw();return}const t=e.target.closest('[data-oh]');if(!t)return;const id=t.dataset.oh;if(id==='*'){OHP.clear();if(LAB.emg)labEl('EMG');if(LAB.pb)labEl('PB')}else if(id==='EMG'||id==='PB')labEl(id);else if(OHP.has(id))OHP.delete(id);else OHP.add(id);snd('tick');draw()};
+$('bPause').onclick=togglePause;$('bOhm').onclick=()=>{OHM=!OHM;snd('tick');draw()};$('bPanel').onclick=()=>{SHEET=!SHEET;snd('tick');draw()};addEventListener('resize',()=>{if(SHEET)posSheet()});
 {const d0=draw;draw=function(){d0();syncTools()}}
 addEventListener('keydown',e=>{if(e.code!=='Space'||st.area!=='bench'||e.target.closest('input,textarea,select'))return;e.preventDefault();if(!e.repeat)togglePause()});
 addEventListener('keyup',e=>{if(e.code==='Space'&&st.area==='bench'&&!e.target.closest('input,textarea,select'))e.preventDefault()});
