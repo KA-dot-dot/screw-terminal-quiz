@@ -85,8 +85,8 @@ g.hl{filter:drop-shadow(0 0 2px #dc2626) drop-shadow(0 0 5px #dc2626)}g.hl text{
 #pv{position:fixed;left:10px;width:min(480px,calc(100vw - 20px));max-height:calc(100vh - 20px);overflow:auto;background:var(--card);border:2px solid #dc2626;border-radius:8px;padding:6px 8px;z-index:60;display:none;box-shadow:0 4px 16px rgba(0,0,0,.35)}
 .pvh{display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:4px}.pvh span{color:var(--mut);flex:1}.pvh button{border:1px solid var(--bd);background:var(--bg);border-radius:6px;padding:0 8px;font-size:12px;color:var(--tx)}
 #bk{position:fixed;right:12px;bottom:12px;z-index:70;display:none;background:#dc2626;color:#fff;border:0;border-radius:99px;padding:8px 16px;font-size:14px;box-shadow:0 3px 12px rgba(0,0,0,.4);cursor:pointer}
-#pin{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;margin:0 auto;max-width:560px;z-index:80;display:none;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-left:6px solid #dc2626;border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.35)}#pin #ptx{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}#pin #ptx .pl{display:inline-block;background:#dc2626;color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px}#pin #ptx b{font-size:16px}#pin #ptx .pd{display:block;color:var(--mut);font-size:14px}
-#pin button{border:1px solid var(--bd);background:var(--rn);color:var(--tx);border-radius:99px;padding:5px 14px;font-size:14px;min-height:34px;cursor:pointer;white-space:nowrap}#pin #pb{flex:1 1 auto}#mtools{flex-wrap:wrap}#mtools .btn{min-width:96px}#mpress.sheet{position:fixed;left:8px;right:8px;margin:0 auto;max-width:560px;bottom:170px;max-height:52vh;z-index:30;background:var(--card);border:2px solid #7c3aed;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.45);flex-direction:column;flex-wrap:nowrap;gap:0;align-items:stretch;overflow:hidden}#mpress .sh-h{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid var(--bd)}#mpress .sh-h b{font-size:15px}#mpress .sh-b{flex:1 1 auto;min-height:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;align-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 10px 10px}#mpress.sheet .btn{min-height:40px;font-size:14px;padding:6px 14px}
+#pin{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;margin:0 auto;max-width:560px;z-index:80;display:none;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-left:6px solid #dc2626;border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.35)}#pin #ptx{order:3;flex:1 1 100%;min-width:0;overflow-wrap:anywhere}#pin #ptx .pl{display:inline-block;background:#dc2626;color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px}#pin #ptx b{font-size:16px}#pin #ptx .pd{display:block;color:var(--mut);font-size:14px}
+#pin button{border:1px solid var(--bd);background:var(--rn);color:var(--tx);border-radius:99px;padding:5px 14px;font-size:14px;min-height:34px;cursor:pointer;white-space:nowrap}#pin #pb{order:1;flex:1 1 auto}#pin #px{order:2}#mtools{flex-wrap:wrap}#mtools .btn{min-width:0;padding:4px 6px;font-size:13px;white-space:nowrap}#mpress.sheet{position:fixed;left:8px;right:8px;margin:0 auto;max-width:560px;bottom:170px;max-height:52vh;z-index:30;background:var(--card);border:2px solid #7c3aed;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.45);flex-direction:column;flex-wrap:nowrap;gap:0;align-items:stretch;overflow:hidden}#mpress .sh-h{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid var(--bd)}#mpress .sh-h b{font-size:15px}#mpress .sh-b{flex:1 1 auto;min-height:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;align-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 10px 10px}#mpress.sheet .btn{min-height:40px;font-size:14px;padding:6px 14px}
 g.pin{filter:drop-shadow(0 0 3px #dc2626) drop-shadow(0 0 8px #dc2626);animation:pg 1s infinite}g.pin text{fill:#dc2626;font-weight:700;font-size:18px}g.pin .sy,g.pin line{stroke:#dc2626!important;stroke-width:3.5}g.pin circle.dn{fill:#dc2626}
 @keyframes pg{50%{opacity:.5}}.di.pin,button.pin,.e.pin{outline:3px solid #dc2626;outline-offset:2px}
 </style>
@@ -234,7 +234,7 @@ function drawS(){const f=st.sf,bd=dsOf(f),pr=st.mode==='probe',og=(a,b)=>gOhm(a,
  if(xe){const [p,q]=EDG[xe];rv=og(p,q);pl=`<span class="n r">跨接 ${elL(xe)}</span> <span class="n b">元件兩端</span>`;st.meas['x'+xe]=rv}
  else if(rn){rv=og(rn,bn||'GND');pl=`<span class="n r">${nodeNm(rn)}</span> <span class="n b">${bn?nodeNm(bn):'GND'}</span>`;if(!bn)st.meas[rn]=rv}
  const rd=k=>st.meas[k]?`<div class="rd ${st.meas[k]==='OL'?'rl':'rk'}">${st.meas[k]}</div>`:'<div class="rd">&nbsp;</div>';
- const chain=d=>`<div class="m" style="margin:8px 0 2px"><span class="di off">${d}</span> ${DIM[d]}</div><div class="loop"><div class="lb2"><span class="e g">控制板<br>${d} 端子</span></div>`+nl(d).map((n,i)=>`<div class="seg"><div class="ptw"><button class="n ${n.node===rn&&!xe?'r':''} ${st.pk2&&n.node===bn?'b':''}" data-sp="${n.id}" data-loc="${n.loc}">${i+1}</button>${rd(n.node)}</div><div class="ln"></div><div class="ew"><button class="e ${xe===CIR[d][i]?'x':''}" data-xp="${CIR[d][i]}" data-loc="${CIR[d][i]}">${elL(CIR[d][i])}</button>${rd('x'+CIR[d][i])}</div><div class="ln"></div></div>`).join('')+`<div class="lb2"><span class="e g">GND</span><div class="m">黑棒預設接這裡</div></div></div><div class="m" style="margin-top:8px">圓點(紅棒量測點)：${nl(d).map((n,i)=>`<b>${i+1}</b> ${n.nm}`).join('　')}</div>`;
+ const chain=d=>`<div class="m" style="margin:8px 0 2px"><span class="di off">${d}</span> ${DIM[d]}</div><div class="loop" data-loc="${d}"><div class="lb2"><span class="e g">控制板<br>${d} 端子</span></div>`+nl(d).map((n,i)=>`<div class="seg"><div class="ptw"><button class="n ${n.node===rn&&!xe?'r':''} ${st.pk2&&n.node===bn?'b':''}" data-sp="${n.id}" data-loc="${n.loc}">${i+1}</button>${rd(n.node)}</div><div class="ln"></div><div class="ew"><button class="e ${xe===CIR[d][i]?'x':''}" data-xp="${CIR[d][i]}" data-loc="${CIR[d][i]}">${elL(CIR[d][i])}</button>${rd('x'+CIR[d][i])}</div><div class="ln"></div></div>`).join('')+`<div class="lb2"><span class="e g">GND</span><div class="m">黑棒預設接這裡</div></div></div><div class="m" style="margin-top:8px">圓點(紅棒量測點)：${nl(d).map((n,i)=>`<b>${i+1}</b> ${n.nm}`).join('　')}</div>`;
  $('ckt').innerHTML=`<div class="dig">${dis}</div><div class="m" style="margin:6px 0">黑燈是 <b>${bd.join('、')}</b>，其他迴路是白燈(通)，不用量；D10(遙控)近控時本來就是黑燈，端子 12 沒有現場線，也不用量。</div>`+bd.map(chain).join('');$('tbl').innerHTML=wireTableS();
  $('probe').innerHTML=pl;$('read').className=rv?'read rv':'read';$('read').textContent=rv?fmt(rv):'---';$('cnt').textContent=`量測次數：${st.n}`;
  let h='';
@@ -348,7 +348,7 @@ const LAY={main:{W:1145,xl:940,xr:1000,
    [21,150,1,['81|j','T3a','61x|h','W61','61|j']],[22,270,1,['61|j','K2b','64|r','YLA@L','2@R|j']]],
   vert:[['2',1000,0,22],['15',330,0,2],['9',90,2,4],['81',150,4,21],['63',210,19,20],['61',270,19,22],['51',270,5,12],['13',330,4,9],['12',390,7,8],['4',450,10,12],['36b',754,12,13],['20b',602,12,13],['PBo',662,12,13],['18',814,12,18]],
   notes:[[1,'曲軸箱加熱器'],[2,'停止燈'],[3,'防凍燈'],[4,'運轉燈(ON)'],[5,'3X1'],[6,'23C 電源'],[7,'液管電磁閥'],[8,'3X2'],[9,'溫度燈'],[10,'電源燈'],[11,'63Q H/OP'],[12,'52C1 壓縮機'],[14,'2C1 (Y-Y 1.1秒)'],[15,'2C2 (2秒)'],[16,'52C2'],[17,'20SU 卸載'],[18,'運轉燈'],[19,'2C3 (3 秒)'],[21,'2C3 自保'],[22,'YL 異常燈']],
-  foot:'PDF 的 26W 常開接點→17→YL 防凍燈、63Q 內 H 加熱器與 OP 接點(4→H→OP→23→52C1 常開接點→T)、23C 溫控器電源 U–V、GL 電源燈(4 點)都已畫出。圖是依電路資料重畫的梯形圖，位置不同於 CAD 原圖，但元件、線號與接法逐條對照 PDF。2C3 異常保護迴路(81→52C1/52C2 常閉並聯→63→3X2 常開→61→2C3 線圈，自保接點 81→61，3X2 常閉 61→64→YL 異常燈)已畫出；其 3 秒計時只在「保護測試台」運作，出題模式中 2C3 在 81–21 的接點仍視為常閉導通。PB 在 PDF 是並聯在 63D 低壓接點上的泵集旁路開關，平常斷開。這幾條新增支路只是指示或保護輔助，出題模式不拿來當故障題(23C U–V 可在測試台插入故障)。'},
+  foot:''},
  aux:{W:XR+145,
   rungs:[
    [0,60,1,['R|l','R47','AR|r','FA1','R1|j']],
@@ -395,7 +395,7 @@ function renderFull(M,r,rr){const col=n=>r?(isAmb(n,r)?'amb':V(n,r)===220?'hot':
  M.nodes.forEach(n=>d+=nodeF(n));
  const nt=M.notes.map(([row,t])=>`<text class="lb" x="${M.xr+12}" y="${Y0+row*RY+4}" style="fill:var(--mut)">${t}</text>`).join('');
  const w=['max(100%,720px)','max(140%,1000px)','max(190%,1350px)'][st.zoom||0];
- return `<svg class="fsvg" viewBox="0 0 ${M.W} ${M.H}" style="width:${w};display:block">${s}${nt}${d}</svg><div class="m" style="margin-top:4px">${M.foot}</div>`}
+ return `<svg class="fsvg" viewBox="0 0 ${M.W} ${M.H}" style="width:${w};display:block">${s}${nt}${d}</svg>${M.foot?'<div class="m" style="margin-top:4px">'+M.foot+'</div>':''}`}
 // 驗證：由「畫出來的線段」重算哪些點相連，必須與 E 的接線一致
 const XTRA=['M1b','M2b','K2c','T3a','W61','T3','K2b','YLA'];
 function checkLay(k){const M=LAYM[k],S=SEC[k],err=[],par={};const f=a=>par[a]===undefined||par[a]===a?(par[a]=a):(par[a]=f(par[a]));const u=(a,b)=>par[f(a)]=f(b),key=(x,y)=>x+','+y;
@@ -465,8 +465,8 @@ const pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv);
 const here=k=>[...document.querySelectorAll('#ckt [data-loc]')].filter(e=>e.dataset.loc===k);
 const clr=()=>document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));
 const hl=(k,src,ptr)=>{clr();pv.style.display='none';if(k===null)return;const t=here(k);t.forEach(e=>e.classList.add('hl'));
- const f=t[0];if(!f||(ptr&&ptr!=='mouse'))return;const r=f.getBoundingClientRect();if(r.top>=60&&r.bottom<=innerHeight-60)return;
- const base=f.closest('svg')||f.closest('.loop')||f.closest('.rw');if(!base)return;
+ const f=t.find(e=>e.closest('svg,.loop,.rw'))||t[0];if(!f||(ptr&&ptr!=='mouse'))return;const r=f.getBoundingClientRect();if(r.top>=60&&r.bottom<=innerHeight-60)return;
+ const base=f.closest('svg')||f.closest('.loop')||f.closest('.rw')||f.closest('.dig');if(!base)return;
  const c=base.cloneNode(true);let more=0;
  if(base.tagName.toLowerCase()==='svg'){c.style.width='100%';c.style.height='auto';c.style.maxWidth='none';c.style.minWidth='0';
   c.style.maxHeight=Math.max(160,innerHeight-90)+'px';
@@ -479,9 +479,9 @@ const hl=(k,src,ptr)=>{clr();pv.style.display='none';if(k===null)return;const t=
    const w=Math.min(MW,Math.max(380,U.x2-U.x1+90)),h=Math.min(MH,Math.max(230,U.y2-U.y1+70));
    const x=Math.max(0,Math.min(vb.width-w,(U.x1+U.x2)/2-w/2)),y=Math.max(0,Math.min(vb.height-h,(U.y1+U.y2)/2-h/2));
    c.setAttribute('viewBox',`${x} ${y} ${w} ${h}`);more=t.length-used}catch(_){}}}
- c.querySelectorAll('[data-n],[data-loc],[data-sp],[data-xp]').forEach(e=>{['data-n','data-loc','data-sp','data-xp'].forEach(a=>e.removeAttribute(a))});
+ c.querySelectorAll('[data-n],[data-loc],[data-sp],[data-xp],[data-bp],[data-be]').forEach(e=>{['data-n','data-loc','data-sp','data-xp','data-bp','data-be'].forEach(a=>e.removeAttribute(a))});
  const ti=f.querySelector&&f.querySelector('title'),isRow=src&&src.tagName==='TR';
- pv.innerHTML=`<div class="pvh"><b>${ti?ti.textContent:(byId[k]?byId[k][1]:nm(k))}</b><span>圖上位置${more>0?`(此線號另有 ${more} 處在圖的其他位置)`:''}${isRow?'(點一下這列可跳到電路圖)':''}</span>${src&&src.classList&&src.classList.contains('locb')?'<button data-pvx="1">關閉</button>':''}</div>`;pv.appendChild(c);
+ pv.innerHTML=`<div class="pvh"><b>${ti?ti.textContent:(CIR[k]&&DIM[k]?k+' '+DIM[k]:(byId[k]?byId[k][1]:nm(k)))}</b><span>圖上位置${more>0?`(此線號另有 ${more} 處在圖的其他位置)`:''}${isRow?'(點一下這列可跳到電路圖)':''}</span>${src&&src.classList&&src.classList.contains('locb')?'<button data-pvx="1">關閉</button>':''}</div>`;pv.appendChild(c);
  const y=src?src.getBoundingClientRect().top:0,low=y>innerHeight/2;pv.style.top=low?'8px':'auto';pv.style.bottom=low?'auto':'8px';pv.style.display='block'};
 let locBtn=null;
 const unmarkLoc=()=>{if(locBtn){locBtn.classList.remove('on');locBtn=null}};
@@ -496,9 +496,9 @@ let backY=0;const pin=document.createElement('div');pin.id='pin';pin.innerHTML='
 const unpin=()=>{pin.style.display='none';document.querySelectorAll('.pin').forEach(e=>e.classList.remove('pin'))};
 $('px').onclick=unpin;$('pb').onclick=()=>{scrollTo({top:backY,behavior:'smooth'});unpin()};
 new MutationObserver(unpin).observe($('ckt'),{childList:true});
-document.addEventListener('click',e=>{const t=e.target.closest('tr[data-loc]');if(!t||t.closest('#ckt'))return;const k=t.dataset.loc,all=here(k),f=all[0];if(!f)return;
+document.addEventListener('click',e=>{const t=e.target.closest('tr[data-loc]');if(!t||t.closest('#ckt'))return;const k=t.dataset.loc,all=here(k),f=all.find(e=>e.closest('svg,.loop,.rw'))||all[0];if(!f)return;
  unpin();backY=scrollY;all.forEach(x=>x.classList.add('pin'));pv.style.display='none';
- const c=t.cells;{const p=$('ptx'),n1=c[0]?c[0].textContent:k,n2=c[2]?c[2].textContent:'';p.textContent='';const a=document.createElement('span');a.className='pl';a.textContent='標示中';const b=document.createElement('b');b.textContent=n1;p.append(a,b);if(n2){const d=document.createElement('span');d.className='pd';d.textContent=n2;p.append(d)}}pin.style.display='flex';f.scrollIntoView({block:'center',behavior:'smooth'})});
+ const c=t.cells;{const p=$('ptx'),n1=c[0]?c[0].textContent:k,n2=c[2]?c[2].textContent:(t.closest('.wt')&&c[1]?c[1].textContent:'');p.textContent='';const a=document.createElement('span');a.className='pl';a.textContent='標示中';const b=document.createElement('b');b.textContent=n1;p.append(a,b);if(n2){const d=document.createElement('span');d.className='pd';d.textContent=n2;p.append(d)}}pin.style.display='flex';f.scrollIntoView({block:'center',behavior:'smooth'})});
 // ---- 保護測試台(往復式主機)：現場條件 → 保護接點 → 沿用原本的網路表模擬 ----
 const LABDEV=[['DH','63D高壓',(c,s)=>c.hp>=s.hp,1],['DL','63D低壓',(c,s)=>c.lp<=s.lp,0],['LP','63L泵集低壓',(c,s)=>c.lp<=s.l63,0],['OT','63Q油壓(H加熱後動作)',(c,s)=>LAB.tm.h>=s.hd||(!!LAB.lat.OT&&LAB.tm.h>s.hd*.5),1],['W26','26W防凍',(c,s)=>c.wt<=s.fr,0],['O1','51C1過載',(c,s)=>c.cur>=s.cur,1],['O2','51C2過載',(c,s)=>c.cur>=s.cur,1],['O49','49C內置保護',c=>c.t49,0]];
 const LDN=Object.fromEntries(LABDEV.map(d=>[d[0],d[1]])),LDM=Object.fromEntries(LABDEV.map(d=>[d[0],d[3]]));
@@ -752,7 +752,7 @@ function drawLabD(){const D=DIB;st.ans=1;
  $('sym').innerHTML='<b>'+(bl.length?'黑燈(開路)：'+bl.map(d=>d+' '+DIM[d]).join('、'):'所有 DI 都是白燈(閉路)')+'</b><div class="m">D10(遙控)為開路是本地控制的正常狀態，端子 12 沒有現場線。</div>';$('chips').innerHTML='';
  const open=e=>!diClosed(e),rn=D.pr,bn=D.pb,rv=rn?gOhm(rn,bn||'GND',open):null;
  $('ckt').innerHTML=labBanner(LAB)+Object.keys(CIR).map(d=>{const on=diOn(d);
-  return `<div class="dirow" style="margin:10px 0"><div><span class="di ${on?'':'off'}">${d}</span> <b>${DIM[d]}</b> <span class="m">${on?'白燈(閉路)':'黑燈(開路)'}</span></div><div class="loop"><div class="lb2"><span class="e g">控制板<br>${d} 端子</span></div>`+nl(d).map((n,i)=>{const id=CIR[d][i],bad=(STN.flt.has(id)||STN.stk.has(id))&&!STN.hid.has(id),act=D.force.has(id),selR=n.node===rn,selB=!!bn&&n.node===bn;
+  return `<div class="dirow" style="margin:10px 0"><div><span class="di ${on?'':'off'}">${d}</span> <b>${DIM[d]}</b> <span class="m">${on?'白燈(閉路)':'黑燈(開路)'}</span></div><div class="loop" data-loc="${d}"><div class="lb2"><span class="e g">控制板<br>${d} 端子</span></div>`+nl(d).map((n,i)=>{const id=CIR[d][i],bad=(STN.flt.has(id)||STN.stk.has(id))&&!STN.hid.has(id),act=D.force.has(id),selR=n.node===rn,selB=!!bn&&n.node===bn;
    return `<div class="seg"><div class="ptw"><button class="n ${selR?'r':''} ${selB?'b':''}" data-bp="${n.id}">${i+1}</button>${selR?`<div class="rd ${rv==='OL'?'rl':'rk'}">${rv==='OL'?'OL':rv}</div>`:'<div class="rd">&nbsp;</div>'}</div><div class="ln"></div><div class="ew"><button class="e ${diClosed(id)?'':'opn'}${bad?' flt':''}${act?' act':''}" data-be="${id}">${elL(id)}${bad?(STN.stk.has(id)?' 黏':' ✕'):''}${act?' ◆':''}</button><div class="rd">&nbsp;</div></div><div class="ln"></div></div>`}).join('')+`<div class="lb2"><span class="e g">GND</span></div></div></div>`}).join('');
  $('probe').innerHTML=rn?`<span class="n r">${nodeNm(rn)}</span> <span class="n b">${bn?nodeNm(bn):'GND'}</span>`:'<span class="n r">未選</span> <span class="n b">GND</span>';
  $('read').className=rn?'read rv':'read';$('read').textContent=rn?fmt(rv):'---';$('cnt').textContent='';
@@ -846,7 +846,7 @@ function syncTools(){lockInert();const bn=st.area==='bench',show=bn&&st.sec!=='s
    +(it.r.length?'<span class="g">手壓接觸器</span>'+it.r.map(id=>ch(id,shortBtn(nm1(id)))).join(''):'')
    +(it.t.length?'<span class="g">計時電驛(強制動作，模擬)</span>'+it.t.map(id=>ch(id,shortBtn(nm1(id)))).join(''):'')
    +`<i class="br"></i><button class="btn rel" data-oh="*" ${OHP.size||LAB.emg||LAB.pb?'':'disabled'}>全部放開</button>`;
-  if(narrow()){const cnt=OHP.size+(LAB.emg?1:0)+(LAB.pb?1:0);mp.className='sheet';mp.style.display=SHEET?'flex':'none';mp.innerHTML='<div class="sh-h"><b>按壓／手壓接觸器／計時電驛</b><button class="btn" data-sheet="0">完成</button></div><div class="sh-b">'+body+'</div>';bp.style.display='';bp.textContent='🔧 按壓操作'+(cnt?'（已按 '+cnt+'）':'');bp.className='btn'+(cnt?' pr':'');posSheet()}
+  if(narrow()){const cnt=OHP.size+(LAB.emg?1:0)+(LAB.pb?1:0);mp.className='sheet';mp.style.display=SHEET?'flex':'none';mp.innerHTML='<div class="sh-h"><b>按壓／手壓接觸器／計時電驛</b><button class="btn" data-sheet="0">完成</button></div><div class="sh-b">'+body+'</div>';bp.style.display='';bp.textContent='按壓操作'+(cnt?' '+cnt:'');bp.className='btn'+(cnt?' pr':'');posSheet()}
   else{mp.className='';mp.style.display='flex';mp.innerHTML=body;bp.style.display='none'}
 }else{mp.className='';mp.style.display='none';mp.innerHTML='';bp.style.display='none';SHEET=false}}
 $('mpress').onclick=e=>{if(e.target.closest('[data-sheet]')){SHEET=false;draw();return}const t=e.target.closest('[data-oh]');if(!t)return;const id=t.dataset.oh;if(id==='*'){OHP.clear();if(LAB.emg)labEl('EMG');if(LAB.pb)labEl('PB')}else if(id==='EMG'||id==='PB')labEl(id);else if(OHP.has(id))OHP.delete(id);else OHP.add(id);snd('tick');draw()};
