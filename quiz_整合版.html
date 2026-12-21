@@ -62,7 +62,8 @@ button:focus{outline:none}button:focus-visible{outline:2px solid var(--ac);outli
 .opt.ok{border-color:var(--ok);background:rgba(34,197,94,.18);background:color-mix(in srgb,var(--ok) 18%,transparent)}.opt.no{border-color:var(--bad);background:rgba(220,38,38,.15);background:color-mix(in srgb,var(--bad) 15%,transparent)}
 .ex{margin-top:8px;padding:8px 10px;border-radius:6px;background:var(--bg);font-size:14px}
 details summary{cursor:pointer;font-weight:700}
-@media(max-width:959px){#right{display:contents}#mcard{position:sticky;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.3);max-height:45vh;overflow:auto}}
+#bMc{display:none;width:100%;margin-bottom:6px}.vc{flex-wrap:wrap}.vc .tab,.vc .btn{white-space:nowrap}.exn{margin-top:8px}.vc .zl{font-size:12px;color:var(--mut);margin-left:2px}
+@media(max-width:959px){#right{display:contents}#mcard{position:sticky;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.3);max-height:45vh;overflow:auto}#bMc{display:block}#mcard.col .meter>*:not(#read){display:none!important}#mcard.col #cnt{display:none}.tab,.btn,#thm,.vc .btn{min-height:40px}.opt{min-height:44px}#mpress .btn{min-height:40px}}
 .dig{display:flex;flex-wrap:wrap;gap:6px;padding:6px}#ckt .m>.di,#ckt .dirow .di{margin-left:3px}.di{cursor:help;border:2px solid var(--mut);background:#fff;color:#000;border-radius:6px;padding:2px 10px;font:700 13px ui-monospace,monospace}.di.off{background:#000;color:#fff;border-color:#000;box-shadow:0 0 0 1px #fff,0 0 0 2px #000}
 #ckt.full{overflow-x:auto}.vc{display:flex;gap:6px;align-items:center;margin:6px 0}.vc .btn{padding:2px 10px;font-size:13px}
 svg line{stroke:var(--mut);stroke-width:2}svg .hot{stroke:#dc2626;stroke-width:3}svg .cold{stroke:var(--cold);stroke-width:3}svg .amb{stroke:#a855f7;stroke-width:3;stroke-dasharray:3 4}
@@ -100,7 +101,7 @@ g.pin{filter:drop-shadow(0 0 3px #dc2626) drop-shadow(0 0 8px #dc2626);animation
 </div>
 <div id="right">
  <div class="card"><div class="sym" id="sym"></div><div class="dots" id="chips"></div></div>
- <div class="card" id="mcard"><div class="meter"><div><div class="m">紅棒 / 黑棒</div><div id="probe"></div></div><div id="mtools"><button class="btn" id="bPause"></button><button class="btn" id="bOhm"></button><button class="btn" id="bPanel" style="display:none"></button></div><div id="mpress"></div><div class="read" id="read">---</div><button class="btn" id="bT">黑棒接 T</button><button class="btn" id="bClr">清除</button></div><div class="m" id="cnt"></div></div>
+ <div class="card" id="mcard"><button class="btn" id="bMc" type="button"></button><div class="meter"><div><div class="m">紅棒 / 黑棒</div><div id="probe"></div></div><div id="mtools"><button class="btn" id="bPause"></button><button class="btn" id="bOhm"></button><button class="btn" id="bPanel" style="display:none"></button></div><div id="mpress"></div><div class="read" id="read">---</div><button class="btn" id="bT">黑棒接 T</button><button class="btn" id="bClr">清除</button></div><div class="m" id="cnt"></div></div>
  <div class="card"><div id="q"></div><div id="ex"></div><div class="m" id="score" style="margin-top:6px"></div></div>
 </div></div>
 <script>
@@ -194,8 +195,9 @@ const extraK=(r,ks)=>ks.filter(k=>r.s[k]&&!NORMS[SCN].s[k]&&!(r.osc&&r.osc.has(k
 const anomR=r=>missK(r,ALLK).length>0||extraK(r,ALLK).length>0;
 const SMK=['送風機停(主機因連鎖停)，供風、回風、外氣風門關，排煙風門開(3 關 1 開)，排煙機啟動。','排煙機靠 88EX/a 自保續轉，3 號線仍失電，風門維持 3 關 1 開，送風機不會自行重啟。','(按下後放開)88EX 自保解除、排煙機停，3 號線有電，供風、回風、外氣風門開，排煙風門關；送風機仍停。','(按下後放開)送風機運轉並自保；主機要另外按 ON 啟動。'];
 
-let st={area:'quiz',view:'full',zoom:0,mt:'r',sf:null,pk:null,q:{},sec:'main',mode:'probe',f:null,p:true,rp:true,red:null,blk:null,n:0,ans:null,ok:0,tot:0,opts:[],show:[]};
+let st={area:'quiz',view:'full',mt:'r',sf:null,pk:null,q:{},sec:'main',mode:'probe',f:null,p:true,rp:true,red:null,blk:null,n:0,ans:null,ok:0,tot:0,opts:[],show:[]};
 const $=id=>document.getElementById(id);
+const zOf=()=>st.zoom===undefined?(innerWidth<720?-1:0):st.zoom;
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rowOf=id=>SEC[st.sec].rows.find(r=>r.flat().includes(id));
 
@@ -243,7 +245,7 @@ function gConn(a,b,open){const adj={};Object.entries(EDG).forEach(([e,[p,q]])=>{
 const gOhm=(a,b,open)=>!gConn(a,b,open)?'OL':gConn(a,b,e=>e==='S_49C'||open(e))?'0Ω':'約 5 kΩ',fmt=v=>v==='OL'?'OL 斷路':v+' 通路';
 function newS(){st.sf=pick('spm',SPOOL);const f=st.sf,ds=dsOf(f),rel=x=>dsOf(x).some(d=>ds.includes(d)),same=sh(SPOOL().filter(x=>x!==f&&rel(x))),oth=sh(SPOOL().filter(x=>!rel(x)));
  st.opts=sh([f,...same,...oth].slice(0,4));st.ans=null;st.pk=null;st.pk2=null;st.xk=null;st.meas={};st.n=0;draw()}
-function drawS(){const f=st.sf,bd=dsOf(f),pr=st.mode==='probe',og=(a,b)=>gOhm(a,b,e=>e===f),pt=id=>{const p=id&&id.split(':');return p?NODES[p[0]][+p[1]]:null},rn=pt(st.pk),bn=pt(st.pk2);
+function drawS(){$('vctl').innerHTML='';$('ckt').classList.remove('full');const f=st.sf,bd=dsOf(f),pr=st.mode==='probe',og=(a,b)=>gOhm(a,b,e=>e===f),pt=id=>{const p=id&&id.split(':');return p?NODES[p[0]][+p[1]]:null},rn=pt(st.pk),bn=pt(st.pk2);
  const dis=Object.keys(CIR).map(d=>`<span class="di ${bd.includes(d)||d==='D10'?'off':''}" data-loc="${d}"${d==='D10'?' title="遙控：近控時本來就是黑燈"':''}>${d}</span>`).join('');
  $('ct').textContent='控制板 DI 輸入(白燈=閉路、黑燈=開路)';
  $('hint').textContent=pr?'紅棒點圓點，黑棒預設接 GND；再點第二個圓點，黑棒就改接那一點(第三次點擊重新開始)。0Ω＝通路，OL＝斷路，49C 保護器迴路約 5 kΩ。同一端子的上、下排螺絲是同一個點，所以只畫一個圓點。也可點元件框，直接量該元件兩端。':'判讀題：上圖是這條迴路的結構(圓點只是示意，不能點)；看下方表格的讀值判斷斷點，滑鼠移到量測點名稱，迴路圖會標出位置。';
@@ -306,7 +308,7 @@ function draw(){st.mode=st.area==='bench'?'lab':(st.mode==='lab'?'probe':st.mode
  const ks=st.sec==='main'||st.mt==='s'?S.keys:[...S.keys,'K1'];
  $('chips').innerHTML=ks.map(k=>`<span><i class="${r.osc&&r.osc.has(k)?'osc':r.s[k]?'on':''}"></i>${SHOW[k]}${r.osc&&r.osc.has(k)?'(跳動)':''}</span>`).join('')+`<span><i class="${r.s.GLs?'on':''}"></i>GL停止燈</span>`.repeat(st.sec==='main')+(LP[st.sec]||[]).map(k=>`<span><i class="${r.osc&&r.osc.has(k)?'osc':r.s[k]?'on':''}"></i>${LN[k]}</span>`).join('')+(st.sec==='air'&&(st.mode==='probe'||st.ans)?`<div class="m" style="width:100%">風門位置：供風${r.s.DM1?'開':'關'}、回風${r.s.DM2?'開':'關'}、外氣${r.s.DM3?'開':'關'}、排煙${r.s.DM4?'關':'開'}</div>`:'');
  const pr=st.mode==='probe';$('ckt').parentElement.style.display='';$('mcard').style.display=pr?'':'none';
- $('ct').textContent='量測用電路圖';$('hint').textContent=pr?'點圓點(線號)量測，第一點紅棒、第二點黑棒。答題後線路會依電壓變色(紅=220V、藍=0V)。燈會亮、線圈會動作的，圖上直接填色(與右上方燈號列一致)。右側「Ω 歐姆檔」可斷電量接點通斷(能按按鈕、手壓接觸器)，分辨「斷路」與「A/B 接錯」要靠它。':'判讀題：對照電路圖與題目的電壓表，從 R 往 T 依序看，找出 220V 變 0V 的位置(T 本身就是 0V，表格不列出；若表格全是 220V，表示斷點在最後一個端子與 T 之間，是 T 側的元件，例如 T 側保險絲、47R)；滑鼠移到表格的線號或選項上會顯示位置；點一下電壓表的列可跳到電路圖。';$('bT').style.display=$('bClr').style.display='';
+ $('ct').textContent='量測用電路圖';$('hint').textContent=pr?'點圓點(線號)量測，第一點紅棒、第二點黑棒。答題後線路會依電壓變色(紅=220V、藍=0V)。燈會亮、線圈會動作的，圖上直接填色(與右上方燈號列一致)。右側「Ω 歐姆檔」可斷電量接點通斷(能按按鈕、手壓接觸器)，分辨「斷路」與「A/B 接錯」要靠它。':'判讀題：對照電路圖與題目的電壓表，從 R 往 T 依序看，找出 220V 變 0V 的位置。表格列出的 2(T側)、T1、T 端子是回路上的節點，不是 T 本身，量到 0V 是正常的；若列出的端子全是 220V、找不到 0V，表示斷點在最後一個量測點之後、往 T 的回路上(例如主機 T 側保險絲、空氣側 47R 在 T 側；輔機的 47R 在 R 側進線，不屬此類)；滑鼠移到表格的線號或選項上會顯示位置；點一下電壓表的列可跳到電路圖。';$('bT').style.display=$('bClr').style.display='';
  drawCkt(r,S);drawQ();$('tbl').innerHTML=wireTable(S);$('score').textContent=sc()}
 
 // ---- 向量梯形圖：由模擬用的電路資料自動繪製 ----
@@ -319,7 +321,7 @@ function dmIcon(id,c,y,r){const on=!!(r&&r.s&&r.s[id]),open=id==='DM4'?!on:on,x=
  return `<g class="dmi"><title>${byId[id][1]}：風門${open?'開':'關'}</title><rect class="sy" style="fill:var(--card)" x="${x}" y="${y-9}" width="26" height="18" rx="2"/>${bl}<text class="${open?'dmo':'dmc'}" x="${x+32}" y="${y+5}">${open?'開':'關'}</text></g>`}
 function hintHtml(v){const e=v.replace(/&/g,'&amp;').replace(/</g,'&lt;'),ps=e.replace(/([。；])(?![^(（]*[)）])/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean);let o='',op=false;
  ps.forEach(p=>{const m=p.match(/^【(.+?)】\s*(.*)$/);if(m){if(op)o+='</ul>';o+='<b>'+m[1]+'</b><ul>';op=true;if(m[2])o+='<li>'+m[2]+'</li>'}else{if(!op){o+='<ul>';op=true}o+='<li>'+p+'</li>'}});return o+(op?'</ul>':'')}
-(()=>{const H=$('hint'),D=$('hintd');Object.defineProperty(H,'textContent',{configurable:true,get:()=>H.dataset.raw||'',set:v=>{H.dataset.raw=v;H.innerHTML=hintHtml(v);if(D.dataset.a!==st.area){D.dataset.a=st.area;D.open=st.area==='quiz'}}})})();
+(()=>{const H=$('hint'),D=$('hintd');Object.defineProperty(H,'textContent',{configurable:true,get:()=>H.dataset.raw||'',set:v=>{H.dataset.raw=v;H.innerHTML=hintHtml(v);if(D.dataset.a!==st.area){D.dataset.a=st.area;D.open=st.area==='quiz'&&innerWidth>=960}}})})();
 function symb(id,x,y,w,cl,cr,r){const e=byId[id],c=x+w/2,k=kindOf(id),L=k==='fuse'?e[1].replace(/^保險絲/,'').replace(/\(.*$/,''):e[1].split(' ')[0],hw=k==='lamp'?11:k==='coil'?17:12,P=d=>`<path class="sy" d="${d}"/>`,ci=(dx,rr)=>`<circle class="sy" cx="${c+dx}" cy="${y}" r="${rr||3.7}"/>`,cs=dx=>ci(dx,3);let b='';
  const act=st.mode==='lab'&&r&&r.cs&&(id in r.cs)&&k!=='wire'&&k!=='fuse'&&r.cs[id]===/^(SDo|PB|R47|ON|K1a|K2a|K2c|M1a|M1c|W26b|T[123]a|A_|L1$|H2$|CHFS|CDFS|AH$)/.test(id);
  const stc=st.mode==='lab'&&r&&r.cs&&(id in r.cs)&&!['wire','fuse','lamp','coil','cch'].includes(k)?r.cs[id]:null;
@@ -386,7 +388,7 @@ const LAY={main:{W:1145,xl:940,xr:1000,
    [21,150,1,['81|j','T3a','61x|h','W61','61|j']],[22,270,1,['61|j','K2b','64|r','YLA@L','2@R|j']]],
   vert:[['2',1000,0,22],['15',330,0,2],['9',90,2,4],['81',150,4,21],['63',210,19,20],['61',270,19,22],['51',270,5,12],['13',330,4,9],['12',390,7,8],['4',450,10,12],['36b',754,12,13],['20b',602,12,13],['PBo',662,12,13],['18',814,12,18]],
   notes:[[1,'曲軸箱加熱器'],[2,'停止燈'],[3,'防凍燈'],[4,'運轉燈(ON)'],[5,'3X1'],[6,'23C 電源'],[7,'液管電磁閥'],[8,'3X2'],[9,'溫度燈'],[10,'電源燈'],[11,'63Q H/OP'],[12,'52C1 壓縮機'],[14,'2C1 (Y-Y 1.1秒)'],[15,'2C2 (2秒)'],[16,'52C2'],[17,'20SU 卸載'],[18,'運轉燈'],[19,'2C3 (3 秒)'],[21,'2C3 自保'],[22,'YL 異常燈']],
-  foot:'註：防凍燈支路(26W 常開接點→YL)的線號，PDF 1a3 標為 19，與 63Q、63L 之間的 19 同號；本頁內部以 17 區分，畫面上兩處都顯示 19，量測時請看元件位置。'},
+  foot:'註：防凍燈支路(26W 常開接點→YL)的線號，PDF 1a3 標為 19，與 63Q、63L 之間的 19 同號；本頁內部以 17 區分，畫面上兩處都顯示 19，量測時請看元件位置。主機完整圖含 2C3 異常計時迴路(61／63／64／YL)；出題區只看穩態，3 秒計時與鎖定不展開，要在測試台才會跳脫。'},
  aux:{W:XR+145,
   rungs:[
    [0,60,1,['R|l','R47','AR|r','FA1','R1|j']],
@@ -432,7 +434,7 @@ function renderFull(M,r,rr){const col=n=>r?(isAmb(n,r)?'amb':V(n,r)===220?'hot':
  DMICON=true;try{M.els.forEach(e=>{s+=symb(e.id,e.x-FW/2,e.y,FW,e.d>0?col(e.a):col(e.b),e.d>0?col(e.b):col(e.a),rr)})}finally{DMICON=false}
  M.nodes.forEach(n=>d+=nodeF(n));
  const nt=M.notes.map(([row,t])=>`<text class="lb" x="${M.xr+12}" y="${Y0+row*RY+4}" style="fill:var(--mut)">${t}</text>`).join('');
- const w=['max(100%,720px)','max(140%,1000px)','max(190%,1350px)'][st.zoom||0];
+ const w=['100%','max(100%,720px)','max(140%,1000px)','max(190%,1350px)'][zOf()+1];
  return `<svg class="fsvg" viewBox="0 0 ${M.W} ${M.H}" style="width:${w};display:block">${s}${nt}${d}</svg>${M.foot?'<div class="m" style="margin-top:4px">'+M.foot+'</div>':''}`}
 // 驗證：由「畫出來的線段」重算哪些點相連，必須與 E 的接線一致
 const XTRA=['M1b','M2b','K2c','T3a','W61','T3','K2b','YLA'];
@@ -450,14 +452,14 @@ function drawCkt(r,S){
  const nb=n=>`<button class="n ${st.red===n?'r':''} ${st.blk===n?'b':''}" data-n="${n}" data-loc="${n}">${nm(n)}</button>`;
  const eb=id=>`<span class="e ${byId[id][2]==='l'?'l':''}" data-loc="${id}">${byId[id][1].split(' ')[0]}</span>`;
  const full=st.view==='full'&&LAYM[st.sec];$('ckt').classList.toggle('full',!!full);
- $('vctl').innerHTML=LAYM[st.sec]?`<button class="tab ${full?'on':''}" data-v="full">完整電路圖</button><button class="tab ${full?'':'on'}" data-v="split">分段圖</button>`+(full?` <button class="btn" data-z="-1">縮小</button><button class="btn" data-z="1">放大</button>`:''):'';
+ $('vctl').innerHTML=LAYM[st.sec]?`<button class="tab ${full?'on':''}" data-v="full">完整電路圖</button><button class="tab ${full?'':'on'}" data-v="split">分段圖</button>`+(full?` <button class="btn" data-z="-1" ${zOf()<=-1?'disabled':''}>縮小</button><button class="btn" data-z="1" ${zOf()>=2?'disabled':''}>放大</button><span class="zl">${['符合寬度','標準','放大','最大'][zOf()+1]}</span>`:''):'';
  const qo=st.area!=='bench'&&OHM&&st.mode==='probe'&&st.sec!=='spm',OH=(st.area==='bench'&&OHM&&STN&&STN.base&&st.sec!=='spm')||qo,ro=OH?(qo?ohmStateQ():ohmState()):null;
  $('ckt').innerHTML=full?renderFull(LAYM[st.sec],OH?null:st.ans?r:null,OH?ro:r):S.rows.map((row,ri)=>'<div class="rw"><div class="rt">'+S.rt[ri].replace('NFB8',st.mt==='s'?'NFB9':'NFB8')+'</div>'+ladder(row,OH?null:st.ans?r:null,(S.br||[]).filter(b=>b.ri===ri),OH?ro:r)+'</div>').join('');
  const rd=st.red!==null&&st.blk!==null;
  $('probe').innerHTML=`<span class="n r">${st.red?nm(st.red):'未選'}</span> <span class="n b">${st.blk?nm(st.blk):'未選'}</span>`;
  if(rd&&OH){const o=ohmMeas(ro,st.red,st.blk);$('read').className='read '+o.c;$('read').innerHTML=`<span>${o.t}</span><small>${o.s}</small>`}else if(rd&&r.alt&&Math.abs(V(st.red,r)-V(st.blk,r))!==Math.abs(V(st.red,r.alt)-V(st.blk,r.alt))){$('read').className='read dfb';$('read').innerHTML='<span class="amb">跳動<br>(0↔'+Math.max(Math.abs(V(st.red,r)-V(st.blk,r)),Math.abs(V(st.red,r.alt)-V(st.blk,r.alt)))+' V)</span>'}else if(rd){const amb=isAmb0(st.red,r)||isAmb0(st.blk,r),v=amb?null:Math.abs(V(st.red,r)-V(st.blk,r)),cm=st.area==='bench'&&STN&&STN.cmp&&STN.r0,nv=cm?Math.abs(V(st.red,STN.r0)-V(st.blk,STN.r0)):null,df=cm&&!amb&&nv!==v;
   $('read').className='read '+(df||amb?'dfb':'rv');$('read').innerHTML=(amb?'<span class="amb">不確定<br>(浮接分壓)</span>':`<span class="${df?'df':''}">${v} V</span>`)+(cm?`<small class="${df?'df':''}">${df?'≠ ':''}正常 ${nv} V</small>`:'')}else{$('read').className='read';$('read').textContent='---'}
- $('cnt').textContent=qo?'歐姆檔：斷電量測(接觸器未動作；可按右側按鈕、手壓接觸器後再量)':OH?'歐姆檔：斷電量測(已跳脫的保護保持跳脫)':`量測次數：${st.n}(考試時次數越少越好)`}
+ $('cnt').textContent=qo?'歐姆檔：斷電量接點通斷(0 Ω／有阻值／OL，不是電壓)；接觸器未動作，可按右側按鈕、手壓接觸器後再量':OH?'歐姆檔：斷電量測(已跳脫的保護保持跳脫)':`量測次數：${st.n}(考試時次數越少越好)`}
 
 const LOCSVG='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>';
 function optRow(id,txt,cls,dis){return `<div class="optr"><button class="opt ${cls}" data-a="${id}" data-loc="${bf(id)}" ${dis?'disabled':''}>${txt}</button><button class="locb" data-lk="${bf(id)}" aria-label="在電路圖上標出位置(不會作答)" title="在電路圖上標出位置(不會作答)">${LOCSVG}</button></div>`}
@@ -469,7 +471,7 @@ const SWTRG={CHFS:'有水流(冰水泵運轉)',CDFS:'有水流(冷卻水泵運�
 function swapEx(id,rp,rr,ri){const e=byId[id],n0=e[1].split(' ')[0],sv=CUR_SD;CUR_SD=0;const rest=cl0(id,{},false);CUR_SD=sv;
  const trg=SWTRG[id]||'線圈動作(或手壓接觸器)',isA=/^A_/.test(id),oc=[rp,rr,ri].some(r=>r&&r.osc&&r.osc.size);
  let h=`<br>${n0} 正常是<b>${rest?'常閉(b)':'常開(a)'}接點</b>：平時${rest?'閉合(斷電量到 0 Ω)':'開路(斷電量到 OL)'}，${trg}後${rest?'打開':'閉合'}。a、b 接反後動作方向整個相反：平時${rest?'開路(OL)':'閉合(0 Ω)'}，${trg}後${rest?'閉合':'打開'}。`;
- h+=`<br>量法：斷電、接觸器未動作時量該接點兩端，${rest?'接錯會變 OL(正常 0 Ω)':'接錯會變 0 Ω(正常 OL)'}；手壓接觸器(或讓條件成立)再量，${rest?'接錯會變 0 Ω':'接錯會變 OL'}。斷路故障則不管有沒有動作都是 OL，這是和「接點不通」的分別。`;
+ h+=`<br>量法：斷電、接觸器未動作時量該接點兩端，${rest?'接錯會變 OL(正常 0 Ω)':'接錯會變 0 Ω(正常 OL)'}；${(id==='SDc'||id==='SDo')?'按下歐姆檔的「SD 煙霧動作」':'手壓接觸器(或讓條件成立)'}再量，${rest?'接錯會變 0 Ω':'接錯會變 OL'}。斷路故障則不管有沒有動作都是 OL，這是和「接點不通」的分別。`;
  if(isA)h+=`<br>自保接點與 ON 並聯，接成${rest?'':'常閉(b) '}之後：吸合時自保接點反而打開，放開 ON 就無法自保；${oc?'又因為自保一打開線圈就失電、接點隨即復閉又吸合，所以接觸器反覆吸放(跳動)，電壓表讀值在 0↔220 V 間跳。':'線圈失電後接點復閉。'}`;
  else if(oc)h+='<br>接點動作方向相反使線圈反覆得電、失電，所以接觸器反覆吸放(跳動)。';
  return h}
@@ -484,7 +486,7 @@ function drawQ(){const keepSCN=SCN;SCN=st.qsc||'n';const rp=sim(st.f,st.rp),sw=s
  $('q').innerHTML=h;
  if(st.ans){const a=c[3],b=c[4];
   if(sw)$('ex').innerHTML=`<div class="ex"><b>${st.ans===st.f?'答對':'答錯'}</b>。故障為：<b>${label(st.f)}</b>。${swapEx(b0,rpp,rrp,rii)}</div>`;
-  else $('ex').innerHTML=`<div class="ex"><b>${st.ans===st.f?'答對':'答錯'}</b>。故障為：<b>${label(st.f)}</b>。<br>${nm(a)} 對 T = ${V(a,rp)}V，${nm(b)} 對 T = ${V(b,rp)}V，兩端相差 ${Math.abs(V(a,rp)-V(b,rp))}V：${V(a,rp)>=V(b,rp)?`電源送到 ${nm(a)} 後在此中斷，「220V 變成 0V」的位置即為斷點(電壓法)。`:`這個元件在 T 側回路上：${nm(b)} 已和 T 斷開，但經負載連到 R 側，所以仍量到 220V；${nm(a)} 就是 T 本身，0V。從 R 往 T 看，斷點仍是「220V 變成 0V」的位置(電壓法)，只是 0V 這一端是 T，表格沒有列出，所以表格會全是 220V。`}</div>`}
+  else $('ex').innerHTML=`<div class="ex"><b>${st.ans===st.f?'答對':'答錯'}</b>。故障為：<b>${label(st.f)}</b>。<br>${st.rp===false?`<span class="m">(以下電壓為${st.qsc==='s'?'煙霧消失後':'放開 ON 後'}的讀值)</span><br>`:st.rp==='i'?'<span class="m">(以下電壓為未按 ON 的讀值)</span><br>':st.rp===true&&st.qsc==='s'?'<span class="m">(以下電壓為 SD 動作中的讀值)</span><br>':''}${nm(a)} 對 T = ${V(a,rp)}V，${nm(b)} 對 T = ${V(b,rp)}V，兩端相差 ${Math.abs(V(a,rp)-V(b,rp))}V：${V(a,rp)>=V(b,rp)?`電源送到 ${nm(a)} 後在此中斷，「220V 變成 0V」的位置即為斷點(電壓法)。`:`這個元件在 T 側回路上：${nm(b)} 已和 T 斷開，但經負載連到 R 側，所以仍量到 220V；${nm(a)} 就是 T 本身，0V。從 R 往 T 看，斷點仍是「220V 變成 0V」的位置(電壓法)，只是 0V 這一端是 T，不是表格列出的節點，所以表格會全是 220V。`}</div>`}
  else $('ex').innerHTML=''}
 
 document.addEventListener('click',e=>{const t=e.target.closest('button,[data-n]');if(!t)return;const d=t.dataset;
@@ -497,12 +499,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-n]'
  else if(d.xp&&st.mode==='probe'){st.xk=d.xp;st.pk=null;st.pk2=null;st.n++;draw()}
  else if(d.sp&&st.mode==='probe'){if(st.pk&&!st.pk2&&!st.xk&&st.sec==='spm'){st.pk2=d.sp}else{st.pk=d.sp;st.pk2=null}st.xk=null;st.n++;draw()}
  else if(d.v){st.view=d.v;draw()}
- else if(d.z){st.zoom=Math.max(0,Math.min(2,(st.zoom||0)+ +d.z));draw()}
- else if(d.next)newQ();
+ else if(d.z){st.zoom=Math.max(-1,Math.min(2,zOf()+ +d.z));draw()}
+ else if(d.next){newQ();if(t.classList.contains('exnb'))scrollTo({top:0})}
  else if(d.sc){st.sc=d.sc;st.p=true;st.red=st.blk=null;draw()}
  else if(d.p!==undefined){st.p=d.p==='1'?true:d.p==='0'?false:d.p==='i'?'i':+d.p;draw()}
  else if(d.n&&(st.mode==='probe'||st.mode==='lab')){if(st.red===null)st.red=d.n;else if(st.blk===null){st.blk=d.n;st.n++}else{st.red=d.n;st.blk=null}draw()}
- else if(d.a&&!st.ans){st.ans=d.a;st.tot++;if(d.a===(st.sec==='spm'?st.sf:st.f))st.ok++;draw()}});
+ else if(d.a&&!st.ans){hideLoc();st.ans=d.a;st.tot++;if(d.a===(st.sec==='spm'?st.sf:st.f))st.ok++;draw()}});
 $('bT').onclick=()=>{st.blk='T';if(st.red!==null)st.n++;draw()};
 $('bClr').onclick=()=>{st.red=st.blk=null;draw()};
 
@@ -514,6 +516,7 @@ function wireTable(S){const info={};
  return `<table class="wt"><tr><th>線號</th><th>圖上</th><th>位置：左邊元件 ↔ 右邊元件</th></tr>`+Object.keys(info).map(n=>{const o=info[n];return `<tr data-loc="${n}"><td><b>${nm(n)}</b></td><td>${kind(n)}</td><td>${[...o.L].join('、')||'電源'} ↔ ${[...o.R].join('、')||'回到 T'}</td></tr>`}).join('')+'</table>'}
 function wireTableS(){return `<table class="wt"><tr><th>DI</th><th>串聯元件(由控制板端子往 GND)</th></tr>`+Object.keys(CIR).map(d=>`<tr data-loc="${d}"><td><b>${d}</b></td><td>${CIR[d].map(id=>SPE[id][0]).join(' → ')}</td></tr>`).join('')+'</table><div class="m" style="margin-top:6px">微電腦控制器端子排 #1-1(由左至右)：7、0、8、0、10、0、11、0、12。7 與 8 共用第 1 顆 0；10 接第 2 顆 0；11 接第 3 顆 0，下排螺絲以跨接片短接；12 接第 4 顆 0，沒有現場線。同一端子的上、下排螺絲是同一個電節點。</div>'}
 const pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv);
+function pvPlace(low){const vb=$('vctl').getBoundingClientRect().bottom,top=low&&vb>8&&vb<innerHeight/2?Math.round(vb+6):8;pv.style.top=low?top+'px':'auto';pv.style.bottom=low?'auto':'8px';pv.style.maxHeight=low?`calc(100vh - ${top+12}px)`:'calc(100vh - 20px)';pv.style.display='block'}
 const here=k=>[...document.querySelectorAll('#ckt [data-loc]')].filter(e=>e.dataset.loc===k);
 const clr=()=>document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));
 const hl=(k,src,ptr)=>{clr();pv.style.display='none';if(k===null)return;const t=here(k);t.forEach(e=>e.classList.add('hl'));
@@ -534,15 +537,15 @@ const hl=(k,src,ptr)=>{clr();pv.style.display='none';if(k===null)return;const t=
  c.querySelectorAll('[data-n],[data-loc],[data-sp],[data-xp],[data-bp],[data-be]').forEach(e=>{['data-n','data-loc','data-sp','data-xp','data-bp','data-be'].forEach(a=>e.removeAttribute(a))});
  const ti=f.querySelector&&f.querySelector('title'),isRow=src&&src.tagName==='TR';
  pv.innerHTML=`<div class="pvh"><b>${ti?ti.textContent:(CIR[k]&&DIM[k]?k+' '+DIM[k]:(byId[k]?byId[k][1]:nm(k)))}</b><span>圖上位置${more>0?`(此線號另有 ${more} 處在圖的其他位置)`:''}${isRow?'(點一下這列可跳到電路圖)':''}</span>${src&&src.classList&&src.classList.contains('locb')?'<button data-pvx="1">關閉</button>':''}</div>`;pv.appendChild(c);
- const y=src?src.getBoundingClientRect().top:0,low=y>innerHeight/2;pv.style.top=low?'8px':'auto';pv.style.bottom=low?'auto':'8px';pv.style.display='block'};
+ const y=src?src.getBoundingClientRect().top:0;pvPlace(y>innerHeight/2)};
 let locBtn=null;
 const unmarkLoc=()=>{if(locBtn){locBtn.classList.remove('on');locBtn=null}};
 const hideLoc=()=>{unmarkLoc();hl(null)};
 function showLoc(k,btn){if(locBtn===btn){hideLoc();return}unmarkLoc();locBtn=btn;btn.classList.add('on');hl(k,btn,'mouse');
  if(!here(k).length){const nmx=SPE[k]?SPE[k][0]:byId[k]?byId[k][1]:nm(k);pv.innerHTML=`<div class="pvh"><b>${nmx}</b><span>圖上沒有這個元件(不在目前顯示的這條迴路上)</span><button data-pvx="1">關閉</button></div>`;
-  const y=btn.getBoundingClientRect().top,low=y>innerHeight/2;pv.style.top=low?'8px':'auto';pv.style.bottom=low?'auto':'8px';pv.style.display='block'}}
+  pvPlace(btn.getBoundingClientRect().top>innerHeight/2)}}
 document.addEventListener('pointerdown',e=>{if(locBtn&&!e.target.closest('.locb,#pv'))hideLoc()});
-document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-loc]');if(t&&!t.closest('#ckt')){unmarkLoc();hl(t.dataset.loc,t,e.pointerType)}});
+document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-loc]');if(t&&!t.closest('#ckt')&&!(st.ans&&t.closest('.optr')&&!t.classList.contains('locb'))){unmarkLoc();hl(t.dataset.loc,t,e.pointerType)}});
 document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest('[data-loc]');if(t&&!t.closest('#ckt')&&!(e.relatedTarget&&t.contains(e.relatedTarget)))hl(null)});
 let backY=0;const pin=document.createElement('div');pin.id='pin';pin.innerHTML='<span id="ptx"></span><button id="pb">↩ 回到剛才位置</button><button id="px" aria-label="取消標示">×</button>';document.body.appendChild(pin);
 const unpin=()=>{pin.style.display='none';document.querySelectorAll('.pin').forEach(e=>e.classList.remove('pin'))};
@@ -875,8 +878,8 @@ newQ();try{if(location.hash==='#bench')setArea('bench')}catch(_){}
 // ---- 測試台：暫停(空白鍵)、歐姆檔(斷電)、點擊反白 ----
 const OHREL={K1:1,K2:1,M1:1,M2:1,K_CT:1,K_WP:1,K_PP:1,K_CP:1,K_AH:1,K_EX:1},OHTM={T1:1,T2:1,T3:1};let OHSEC='';
 function ohmPress(bs){const ov={...(bs||STN.base),T1a:false,T2a:false,C23:true,T3a:false,CHFS:false,CDFS:false,AH:false},ps={};
- OHP.forEach(id=>{if(/^ON/.test(id))ov[id]=true;else if(/^OFF/.test(id))ov[id]=false;else if(id==='PB')ov.PB=true;else if(id==='EMG')ov.EMG=false;else if(id==='T1'){delete ov.T1a;ps.T1=1}else if(id==='T2'){delete ov.T2a;ps.T2=1}else if(id==='T3'){delete ov.T3a;ov.C23=false;ps.T3=1}else ps[id]=1});return{ov,ps}}
-function ohmItems(){const M=LAYM[st.sec];if(!M)return{b:[],r:[],t:[]};const ids=M.els.map(e=>e.id);return{b:ids.filter(id=>/^(ON|OFF)/.test(id)||id==='PB'||id==='EMG'),r:ids.filter(id=>OHREL[id]),t:ids.filter(id=>OHTM[id])}}
+ OHP.forEach(id=>{if(/^ON/.test(id))ov[id]=true;else if(/^OFF/.test(id))ov[id]=false;else if(id==='PB')ov.PB=true;else if(id==='EMG')ov.EMG=false;else if(id==='SD'){ov.SDc=false;ov.SDo=true}else if(id==='T1'){delete ov.T1a;ps.T1=1}else if(id==='T2'){delete ov.T2a;ps.T2=1}else if(id==='T3'){delete ov.T3a;ov.C23=false;ps.T3=1}else ps[id]=1});return{ov,ps}}
+function ohmItems(){const M=LAYM[st.sec];if(!M)return{b:[],r:[],t:[],s:[]};const ids=M.els.map(e=>e.id);return{b:ids.filter(id=>/^(ON|OFF)/.test(id)||id==='PB'||id==='EMG'),r:ids.filter(id=>OHREL[id]),t:ids.filter(id=>OHTM[id]),s:ids.includes('SDc')?['SD']:[]}}
 function ohmState(){return ohmCore(STN.flt.size?STN.flt:null,STN.stk.size?STN.stk:null,STN.swp.size?STN.swp:null,STN.base)}
 // 出題區的斷電歐姆檔：預設現場條件(保護開關正常)，故障取自目前題目
 const qBase=()=>{const b={L1:true,EMG:true,PB:false,SDc:true,SDo:false,FD:true,R47B:true};LABDEV.forEach(d=>b[d[0]]=true);b.W26b=false;[...AUXD,'R47','O_AH','O_EX'].forEach(id=>b[id]=true);return b};
@@ -895,27 +898,32 @@ function togglePause(){LPAUSE=!LPAUSE;snd('tick');syncTools()}
 const shortBtn=t=>{t=t.replace(/\(.*$/,'').trim();let m=t.match(/^(ON|OFF)\s*(.*?)\s*(停止鈕|啟動鈕|按鈕|鈕)?$/);if(m)return (m[2]||'主機')+' '+m[1];
  return t.replace(/^(\S+)\s*(緊急停止)開關$/,'$1 $2').replace(/^(PB 泵集切換)開關$/,'$1').replace(/\s*按鈕$/,'').replace(/異常計時線圈$/,'異常計時').replace(/^(\D+?)(88[A-Z]{2})$/,'$1 $2')};
 function lockInert(){const off=st.area==='bench'&&ohmOn()&&st.sec==='main';document.querySelectorAll('#q [data-lab="boot"],#q [data-lab="sCP"],#q [data-lab="sWP"],#q [data-lab="sAH"]').forEach(b=>{b.disabled=off;b.title=off?'斷電量測中：這個操作不會改變歐姆量測結果，請先關閉歐姆檔':''})}
-let SHEET=false;const narrow=()=>!!(window.matchMedia&&matchMedia('(max-width:959px)').matches);
+let SHEET=false,MCOL=false;const narrow=()=>!!(window.matchMedia&&matchMedia('(max-width:959px)').matches);
 function posSheet(){const mp=$('mpress');if(!mp.classList.contains('sheet'))return;mp.style.bottom=Math.round($('mcard').getBoundingClientRect().height+14+(parseFloat(getComputedStyle(document.documentElement).paddingBottom)||0))+'px'}
-function syncTools(){lockInert();const bn=st.area==='bench',show=(bn||st.mode==='probe')&&st.sec!=='spm';
+function syncTools(){lockInert();{const nr=narrow();$('bMc').style.display=nr?'':'none';$('mcard').classList.toggle('col',nr&&MCOL);$('bMc').textContent=MCOL?'▴ 展開量測區':'▾ 收合量測區';$('bMc').setAttribute('aria-expanded',String(!MCOL));if(nr&&MCOL)SHEET=false}
+ const bn=st.area==='bench',show=(bn||st.mode==='probe')&&st.sec!=='spm';
  $('mtools').style.display=show?'flex':'none';$('bPause').style.display=bn?'':'none';$('mcard').classList.toggle('ohm',show&&OHM);
  document.body.classList.toggle('paused',bn&&LPAUSE);
  $('bPause').textContent=narrow()?(LPAUSE?'▶ 繼續':'⏸ 暫停'):(LPAUSE?'▶ 繼續(空白鍵)':'⏸ 暫停(空白鍵)');$('bPause').className='btn'+(LPAUSE?' hot':'');
+  $('bT').textContent=show&&OHM?'黑棒接 T(量通斷)':'黑棒接 T';
  $('bOhm').textContent=(narrow()?'Ω 歐姆檔：':'Ω 歐姆檔(斷電)：')+(OHM?'開':'關');$('bOhm').className='btn'+(OHM?' ohm':'');
  if(OHSEC!==st.sec||!(show&&OHM)){OHP.clear();OHSEC=st.sec;SHEET=false}
  document.querySelectorAll('[data-lab]').forEach(b=>{const k=ohmOn()?ohmKey(b):null;if(k)b.classList.toggle('on',OHP.has(k))});
  const mp=$('mpress'),bp=$('bPanel');if(show&&OHM){const it=ohmItems(),nm1=id=>SHOW[id]||byId[id][1],pd=id=>bn&&id==='EMG'?!!LAB.emg:bn&&id==='PB'?!!LAB.pb:OHP.has(id),ch=(id,t)=>`<button class="btn ${pd(id)?'pr':''}" aria-pressed="${pd(id)}" data-oh="${id}">${t}</button>`;
-  const body='<details class="m"><summary>斷電量測說明</summary>預設按鈕未按、接觸器釋放。<br>可按下按鈕，或手壓接觸器(用手把接觸器壓下去，接點會跟著動作)。<br>要檢查「輔助接點(常開)是否真的會閉合」，要靠手壓接觸器。</details>'
+  const body='<details class="m"><summary>斷電量測說明</summary>預設按鈕未按、接觸器釋放。<br>可按下按鈕，或手壓接觸器(用手把接觸器壓下去，接點會跟著動作)；空氣側可按「SD 煙霧動作」模擬煙霧感測器動作。<br>要檢查「輔助接點(常開)是否真的會閉合」，要靠手壓接觸器。</details>'
    +(it.b.length?'<span class="g">按鈕</span>'+it.b.map(id=>ch(id,shortBtn(byId[id][1]))).join(''):'')
    +(it.r.length?'<span class="g">手壓接觸器</span>'+it.r.map(id=>ch(id,shortBtn(nm1(id)))).join(''):'')
    +(it.t.length?'<span class="g">計時電驛(強制動作，模擬)</span>'+it.t.map(id=>ch(id,shortBtn(nm1(id)))).join(''):'')
+   +(it.s.length?'<span class="g">煙霧感測器(模擬)</span>'+it.s.map(id=>ch(id,'SD 煙霧動作')).join(''):'')
    +`<i class="br"></i><button class="btn rel" data-oh="*" ${OHP.size||(bn&&(LAB.emg||LAB.pb))?'':'disabled'}>全部放開</button>`;
   if(narrow()){const cnt=OHP.size+(bn&&LAB.emg?1:0)+(bn&&LAB.pb?1:0);mp.className='sheet';mp.style.display=SHEET?'flex':'none';mp.innerHTML='<div class="sh-h"><b>按壓／手壓接觸器／計時電驛</b><button class="btn" data-sheet="0">完成</button></div><div class="sh-b">'+body+'</div>';bp.style.display='';bp.textContent='按壓操作'+(cnt?' '+cnt:'');bp.className='btn'+(cnt?' pr':'');posSheet()}
   else{mp.className='';mp.style.display='flex';mp.innerHTML=body;bp.style.display='none'}
 }else{mp.className='';mp.style.display='none';mp.innerHTML='';bp.style.display='none';SHEET=false}}
 $('mpress').onclick=e=>{if(e.target.closest('[data-sheet]')){SHEET=false;draw();return}const t=e.target.closest('[data-oh]');if(!t)return;const id=t.dataset.oh;if(id==='*'){OHP.clear();if(st.area==='bench'){if(LAB.emg)labEl('EMG');if(LAB.pb)labEl('PB')}}else if(st.area==='bench'&&(id==='EMG'||id==='PB'))labEl(id);else if(OHP.has(id))OHP.delete(id);else OHP.add(id);snd('tick');draw()};
-$('bPause').onclick=togglePause;$('bOhm').onclick=()=>{OHM=!OHM;snd('tick');draw()};$('bPanel').onclick=()=>{SHEET=!SHEET;snd('tick');draw()};addEventListener('resize',()=>{if(SHEET)posSheet()});
-{const d0=draw;draw=function(){d0();syncTools()}}
+$('bMc').onclick=()=>{MCOL=!MCOL;if(MCOL)SHEET=false;snd('tick');draw()};$('bPause').onclick=togglePause;$('bOhm').onclick=()=>{OHM=!OHM;snd('tick');draw()};$('bPanel').onclick=()=>{SHEET=!SHEET;snd('tick');draw()};addEventListener('resize',()=>{if(SHEET)posSheet()});
+function exNext(){const ex=$('ex');if(!ex)return;ex.querySelectorAll('.exn').forEach(x=>x.remove());if(st.ans&&st.area!=='bench'&&st.mode!=='lab'&&ex.innerHTML.trim())ex.insertAdjacentHTML('beforeend','<div class="exn"><button class="btn exnb" data-next="1" type="button">下一題 ▶</button></div>')}
+{const d0=draw;draw=function(){d0();syncTools();exNext()}}
+syncTools();
 addEventListener('keydown',e=>{if(e.code!=='Space'||st.area!=='bench'||e.target.closest('input,textarea,select'))return;e.preventDefault();if(!e.repeat)togglePause()});
 addEventListener('keyup',e=>{if(e.code==='Space'&&st.area==='bench'&&!e.target.closest('input,textarea,select'))e.preventDefault()});
 (()=>{let F=null;const Q='button,rect[data-el]',key=e=>e.matches('rect')?'el|'+e.dataset.el:e.tagName+'|'+(e.dataset.lab||e.dataset.n||e.dataset.sec||e.dataset.mt||e.dataset.m||e.dataset.area||e.dataset.v||e.dataset.p||e.dataset.z||e.id||'')+'|'+(e.dataset.lab||e.dataset.n||e.id?'':(e.textContent||'').trim().slice(0,24)),
