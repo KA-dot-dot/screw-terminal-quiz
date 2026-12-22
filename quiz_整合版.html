@@ -829,7 +829,7 @@ function airClick(k){
  else if(k==='mute'){LMUTE=!LMUTE;snd('tick')}else if(k==='clr')stnInit()}
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.xc){const b=$('lvx_'+t.dataset.xc);if(b)b.textContent=t.value}});
 // ---- 螺旋式主機(控制器 DI)測試台：DI 輸入燈號 + 各迴路串聯元件；D8 的流動開關、空調箱接點與輔機、空氣側連動 ----
-const D8N=d=>d==='D8'?' <span class="m">(PDF 標註文字為 CDFS、A/H、CHFS，不一定是串聯順序；實機量測 A/H 接點在 CHFS 與 A/H 之間，CDFS、CHFS 先後待確認。CDFS 與 CHFS 之間的量測點讀值決定兩者哪個是答案，本模擬依目前假設順序；若實機順序相反，判讀對調。該點在實機是否有可量端子未確認)</span>':'';
+const D8N=d=>d==='D8'?' <span class="m">(PDF 標註文字為 CDFS、A/H、CHFS，不一定是串聯順序；實機量測 A/H 接點在下排 CHFS 端子與下排 A/H 端子之間，CDFS、CHFS 先後待確認。CDFS 與 CHFS 之間的量測點讀值決定兩者哪個是答案，本模擬依目前假設順序；若實機順序相反，判讀對調。該點在實機是否有可量端子未確認)</span>':'';
 const DIM={D1:'高壓 63HP',D2:'低壓 63LP',D3:'馬達過載 51C1',D4:'逆相 47R',D5:'內置保護 49C',D6:'低油位',D7:'防凍 26W',D8:'流動開關、空調箱連鎖',D9:'故障回授(跨接片短接)',D10:'遙控開機(開路＝本地控制)'};
 function diNat(id){const D=DIB,c=D.c,S=D.set,m={S_HP:!(c.hp>=S.hp),S_LP:!(c.lp<=S.lp),S_51:!(c.cur>=S.cur),S_47R:!LABA.rev,S_T49:!D.t49,S_49C:!D.hot,S_TLO:!D.tlo,S_LO:!D.lo,S_26W:!(c.wt<=S.fr),S_CHFS:!!STN.s.K_CP,S_CDFS:!!STN.s.K_WP,S_AH:!!STN.s.K_AH,S_RM:D.rm};return id in m?m[id]:true}
 const diClosed=id=>STN.stk.has(id)?true:STN.flt.has(id)?false:DIB.force.has(id)?false:diNat(id);
