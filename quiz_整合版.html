@@ -143,7 +143,7 @@ const RMAIN=[
 ['13','L1','12',['SL','K2'],'2'],['13','H2','11','GLT','2'],
 ['51','O1','27','O2','3','O49','4','OT','19','LP','20','W20','20b',['DL','PB'],'PBo','DH','36','W36','36b','K2a','18','M1','2'],
 ['36b','M1a','18','T1','2'],['18','T2','2'],['18','T1a','16','M2','2'],['18','T2a','5','SU','2'],['18','RL2','2'],['15','K1b','38','GLs','2'],['15','C1b','1','CCH','2'],['9','W26b','17','YLF','2'],['13','C23P','2'],['4','GLP','2'],['4','HT','HO','OP','23','M1c','2']];
-const RTM=['① 控制電源、啟停迴路 (3X1，RL 燈與 3X1 並聯)；CHFS、CDFS、A/H 要輔機運轉才導通','溫控 L1 → 20SL 液管電磁閥與 3X2 輔助電驛(並聯)','溫控 H2 → GL 溫度燈(只是指示，不列入故障題)','壓縮機保護串聯到 36 → 3X2 接點與 52C1 自保接點並聯(36→18) → 52C1 線圈 (63D 低壓接點可由 PB 泵集切換開關並聯跨接，PB 平常斷開)。3X2 只負責啟動，啟動後由 52C1 自保；溫度到達 20SL 先關，靠 63L 泵集低壓開關停機','2C1 計時電驛(接 18 點，與 52C1 線圈同時通電)','2C2 計時電驛(接 18 點)','52C2 第二組繞組(Y-Y 後半，2C1 延時 1.1 秒後吸合)','20SU 卸載電磁閥(2C2 接點閉合後)','RL 運轉燈(接在 18 點)','GL 停止燈','CCH 曲軸箱加熱器','26W 常開接點 → YL 防凍燈(水溫過低 26W 動作：NC 打開、NO 閉合，防凍燈亮；只是指示)','23C 溫控器電源 U–V(接在 13 與 T 之間；L1、H2 接點要靠它才會動作，U–V 沒電則溫控失效，20SL、3X2 不會通電)','GL 電源燈(接在 4 點：51C1、51C2、49C 都導通才亮)','63Q 內 H 加熱器與 OP 接點(4 → H → OP → 23 → 52C1 常開接點 → T)：52C1 吸合後油壓若沒建立，OP 維持閉合，H 通電加熱雙金屬片使 OT 打開而停機；油壓建立後 OP 打開，H 不通電'];
+const RTM=['① 控制電源、啟停迴路 (3X1，RL 燈與 3X1 並聯)；CHFS、CDFS、A/H 要輔機運轉才導通','溫控 L1 → 20SL 液管電磁閥與 3X2 輔助電驛(並聯)','溫控 H2 → GL 溫度燈(只是指示，不列入故障題)','壓縮機保護串聯到 36 → 3X2 接點與 52C1 自保接點並聯(36→18) → 52C1 線圈 (63D 低壓接點可由 PB 泵集切換開關並聯跨接，PB 平常斷開)。3X2 只負責啟動，啟動後由 52C1 自保；溫度到達 20SL 先關，靠 63L 泵集低壓開關停機','2C1 計時電驛(接 18 點，與 52C1 線圈同時通電)','2C2 計時電驛(接 18 點)','52C2 第二組繞組(Y-Y 後半，2C1 延時 1.1 秒後吸合)','20SU 卸載電磁閥(啟動即通電，2C2 延時 2 秒打開後斷電)','RL 運轉燈(接在 18 點)','GL 停止燈','CCH 曲軸箱加熱器','26W 常開接點 → YL 防凍燈(水溫過低 26W 動作：NC 打開、NO 閉合，防凍燈亮；只是指示)','23C 溫控器電源 U–V(接在 13 與 T 之間；L1、H2 接點要靠它才會動作，U–V 沒電則溫控失效，20SL、3X2 不會通電)','GL 電源燈(接在 4 點：51C1、51C2、49C 都導通才亮)','63Q 內 H 加熱器與 OP 接點(4 → H → OP → 23 → 52C1 常開接點 → T)：52C1 吸合後油壓若沒建立，OP 維持閉合，H 通電加熱雙金屬片使 OT 打開而停機；油壓建立後 OP 打開，H 不通電'];
 const RAUX=[['R','R47','AR','FA1','R1'],['TA','FA2','T'],...PM.flatMap(([k,n,b])=>[['R1','OFF_'+k,'P:'+b,['ON_'+k,'A_'+k],'P:'+(b+1),'K_'+k,'P:'+(b+2),'O_'+k,'TA']])];
 const RTA=['① 輔機控制電源 (NFB8 → 47R → 保險絲)','② T 側保險絲',...PM.map(([k,n,b])=>`${n} (88${k})：OFF → ON/自保 → 88${k} → 51${k}；RL 運轉燈接在 ${b+1} 與 T1 之間`)];
 const RAIR=[['R','F5','A:1','OFF_EX','A:10','C88EX','A:12','SDc','A:3','FD','A:4','OFF_AH','A:5',['ON_AH','A_AH'],'A:6','K_AH','A:7','O_AH','A:2','F6','A:T','R47B','T'],['A:10',['SDo','A_EX'],'A:9','K_EX','A:11','O_EX','A:2'],['A:3',['DM1','DM2','DM3','DM4'],'A:2'],['A:1','WL','A:2']];
@@ -160,7 +160,7 @@ const SHOW={K1:'3X1',K2:'3X2',SL:'20SL',M1:'52C1',T1:'2C1',T2:'2C2',M2:'52C2',SU
 let CUR_SD=0,SCN='n',OVR=null,STK=null,SWP=null;const OHP=new Set();
 const isF=(f,id)=>f===id||(f!==null&&typeof f==='object'&&f.has(id));
 const cl0=(id,s,p)=>{if((id==='L1'||id==='H2')&&!s.C23P)return false;if(OVR&&id in OVR)return OVR[id];if(id.startsWith('ON'))return p;if(id.startsWith('A_'))return !!s['K_'+id.slice(2)];
- const m={W26b:false,OP:!s.M1,M1c:s.M1,SDc:!CUR_SD,SDo:!!CUR_SD,C88EX:!s.K_EX,PB:false,K1a:s.K1,K2a:s.K2,M1a:s.M1,M1b:!s.M1,M2b:!s.M2,K2c:s.K2,K2b:!s.K2,T3a:false,T1a:s.T1,T2a:s.T2,K1b:!s.K1,C1b:!s.M1,CHFS:s.K_CP,CDFS:s.K_WP,AH:s.K_AH};return id in m?!!m[id]:true};
+ const m={W26b:false,OP:!s.M1,M1c:s.M1,SDc:!CUR_SD,SDo:!!CUR_SD,C88EX:!s.K_EX,PB:false,K1a:s.K1,K2a:s.K2,M1a:s.M1,M1b:!s.M1,M2b:!s.M2,K2c:s.K2,K2b:!s.K2,T3a:false,T1a:s.T1,T2a:!s.T2,K1b:!s.K1,C1b:!s.M1,CHFS:s.K_CP,CDFS:s.K_WP,AH:s.K_AH};return id in m?!!m[id]:true};
 const cl=(id,s,p)=>{const v=cl0(id,s,p);return SWP&&SWP.has(id)?!v:v};
 // 出題區的「A/B 接錯」故障以 '~元件代號' 表示；run 內暫時設定 SWP。接點反轉後自保等可能不收斂(反覆吸放)，偵測週期為 2 的振盪，記錄 osc(跳動的繼電器)與 alt(另一個相位)。
 function run(f,p,s0,sd){const sv=SWP;let sw=null;if(typeof f==='string'&&f[0]==='~'){sw=f.slice(1);SWP=new Set([...(sv||[]),sw]);f=null}try{const r=run0(f,p,s0,sd);if(sw)r.sw=sw;return r}finally{SWP=sv}}
@@ -263,7 +263,7 @@ function drawS(){$('vctl').innerHTML='';$('ckt').classList.remove('full');const 
  if(xe){const [p,q]=EDG[xe];rv=og(p,q);pl=`<span class="n r">跨接 ${elL(xe)}</span> <span class="n b">元件兩端</span>`;st.meas['x'+xe]=rv}
  else if(rn){rv=og(rn,bn||'GND');pl=`<span class="n r">${nodeNm(rn)}</span> <span class="n b">${bn?nodeNm(bn):'GND'}</span>`;if(!bn)st.meas[rn]=rv}
  const rd=k=>st.meas[k]?`<div class="rd ${st.meas[k]==='OL'?'rl':'rk'}">${st.meas[k]}</div>`:'<div class="rd">&nbsp;</div>';
- const chain=d=>`<div class="m" style="margin:8px 0 2px"><span class="di off">${d}</span> ${DIM[d]}${D8N(d)}</div><div class="loop" data-loc="${d}"><div class="lb2"><span class="e g">控制板<br>${d} 端子</span></div>`+nl(d).map((n,i)=>`<div class="seg"><div class="ptw"><button class="n ${n.node===rn&&!xe?'r':''} ${st.pk2&&n.node===bn?'b':''}" data-sp="${n.id}" data-loc="${n.loc}">${i+1}</button>${rd(n.node)}</div><div class="ln"></div><div class="ew"><button class="e ${xe===CIR[d][i]?'x':''}" data-xp="${CIR[d][i]}" data-loc="${CIR[d][i]}">${elL(CIR[d][i])}</button>${rd('x'+CIR[d][i])}</div><div class="ln"></div></div>`).join('')+`<div class="lb2"><span class="e g">GND</span><div class="m">黑棒預設接這裡</div></div></div><div class="m" style="margin-top:8px">圓點(紅棒量測點)：${nl(d).map((n,i)=>`<b>${i+1}</b> ${n.nm}`).join('　')}</div>`;
+ const chain=d=>`<div class="m" style="margin:8px 0 2px"><span class="di off">${d}</span> ${DIM[d]}${D8N(d)}</div><div class="loop" data-loc="${d}"><div class="lb2"><span class="e g">控制板<br>${d} 端子</span></div>`+nl(d).map((n,i)=>`<div class="seg"><div class="ptw"><button class="n ${n.node===rn&&!xe?'r':''} ${st.pk2&&n.node===bn?'b':''}" data-sp="${n.id}" data-loc="${n.loc}">${i+1}</button>${rd(n.node)}</div><div class="ln"></div><div class="ew"><button class="e ${xe===CIR[d][i]?'x':''}" data-xp="${CIR[d][i]}" data-loc="${CIR[d][i]}">${diSym(CIR[d][i],null)}${elL(CIR[d][i])}</button>${rd('x'+CIR[d][i])}</div><div class="ln"></div></div>`).join('')+`<div class="lb2"><span class="e g">GND</span><div class="m">黑棒預設接這裡</div></div></div><div class="m" style="margin-top:8px">圓點(紅棒量測點)：${nl(d).map((n,i)=>`<b>${i+1}</b> ${n.nm}`).join('　')}</div>`;
  $('ckt').innerHTML=`<div class="dig">${dis}</div><div class="m" style="margin:6px 0">黑燈是 <b>${bd.join('、')}</b>，其他迴路是白燈(通)，不用量；D10(遙控)近控時本來就是黑燈，端子 12 沒有現場線，也不用量。</div>`+bd.map(chain).join('');$('tbl').innerHTML=wireTableS();
  $('probe').innerHTML=pl;$('read').className=rv?'read rv':'read';$('read').textContent=rv?fmt(rv):'---';$('cnt').textContent=`量測次數：${st.n}`;
  let h='';
@@ -281,12 +281,24 @@ function idleAn(f){const r=sim(f,'i'),n=sim(null,'i');return ALLK.some(k=>r.s[k]
 const rpick=f=>anomR(sim(f,true))?true:anomR(sim(f,false))?false:'i';
 const QA={};
 // A = 本區段本模式出得到的題目；Q = 斷路與 A/B 接錯都在題庫的元件
-function qInfo(okSc){const k=st.sec+st.mode;if(!QA[k]){const S=SEC[st.sec],keep=SCN,A=[...S.pool,...SWQ.filter(id=>S.pool.includes(id)).map(id=>'~'+id)].filter(f=>okSc(f).length),Q=S.pool.filter(b=>A.includes(b)&&A.includes('~'+b));SCN=keep;QA[k]={A,Q}}return QA[k]}
+// closed=null：出題模式，照 PDF 常態畫。A 接點閉合填滿；開關移動接點臂；與常態不同時用綠色
+function diSym(id,closed){if(!/^S_/.test(id))return '';const no=/^S_(AH|CHFS|CDFS|47R)$/.test(id),c=closed==null?!no:closed,k=id.slice(2);
+ const ring=x=>`<circle cx="${x}" cy="10" r="2"/>`,P=d=>`<path d="${d}"/>`;let b=ring(7)+ring(23),q;
+ if(k==='AH'||k==='47R')b=(c?'<rect x="11" y="3" width="8" height="14" style="fill:currentColor"/>':'')+P('M2 10H11M19 10H28M11 3V17M19 3V17');
+ else if(k==='CHFS'||k==='CDFS')b+=P((c?'M23 10L7 7.5':'M23 10L7 2')+'M15 8V13H19L13 16Z');
+ else if(k==='HP'||k==='LP')b+=P((c?'M7 10L22 8M15 9V14':'M7 10L21 2M15 6V14')+'M11 18A4 4 0 0 1 19 18Z');
+ else if(k==='26W'||k==='LO')b+=P((c?'M7 10L22 8M14 9':'M7 10L21 2M14 6')+'V13H17V16H13');
+ else if(k==='51')q=c?10:4,b+=P(`M12 ${q-3}L18 ${q+3}M12 ${q+3}L18 ${q-3}`);
+ else if(k==='49C')q=c?9:13,b+=P(`M9 ${q-3}V${q}A6 5 0 0 0 21 ${q}V${q-3}`);
+ else if(k==='T49'||k==='TLO')q=c?13:17,b+=P(`M7 ${q}H23M15 ${q}V5`);
+ else b+=P(c?'M7 10L22 8':'M7 10L21 2');
+ return `<svg viewBox="0 0 30 20" width="34" height="22" style="display:block;margin:auto;fill:none;stroke:${c===no?'var(--ok)':'currentColor'};color:${c===no?'var(--ok)':'currentColor'};stroke-width:1.6">${b}</svg>`}
+function qInfo(okSc){const k=st.sec+st.mode;if(!QA[k]){const S=SEC[st.sec],keep=SCN,A=[...S.pool,...SWQ.filter(id=>S.pool.includes(id)&&id!=='T2a').map(id=>'~'+id)].filter(f=>okSc(f).length),Q=S.pool.filter(b=>A.includes(b)&&A.includes('~'+b));SCN=keep;QA[k]={A,Q}}return QA[k]}
 function newQ(tries){const S=SEC[st.sec];if(st.sec==='spm')return newS();OHP.clear();tries=tries||0;
  const scs=st.sec==='air'?['n','s']:['n'],fan=f=>{SCN='n';return !missK(sim(f,true),['K_AH']).length},
   vis=(f,c)=>{if(c==='s'&&!fan(f))return false;SCN=c;return !!(anomR(sim(f,true))||anomR(sim(f,false))||(f[0]==='~'&&st.mode==='probe'&&c==='n'&&idleAn(f)))},
   okSc=f=>scs.filter(c=>vis(f,c)&&(f[0]!=='~'||st.mode==='probe'||swDist(f.slice(1),c))),
-  sw=SWQ.filter(id=>S.pool.includes(id)).map(id=>'~'+id);
+  sw=SWQ.filter(id=>S.pool.includes(id)&&id!=='T2a').map(id=>'~'+id);
  st.f=pick(st.mt+st.sec+st.mode,()=>[...S.pool,...sw].filter(f=>okSc(f).length));
  st.qsc=sh(okSc(st.f))[0]||'n';st.sc=st.qsc;SCN=st.sc;
  st.red=st.blk=null;st.n=0;st.ans=null;st.p=true;
@@ -298,7 +310,7 @@ function newQ(tries){const S=SEC[st.sec];if(st.sec==='spm')return newS();OHP.cle
  const rk=SEC[st.sec].keys.filter(k=>{const a=sim(st.f,true),b=sim(st.f,false);return missK(a,[k]).length||missK(b,[k]).length||extraK(a,[k]).length||extraK(b,[k]).length||(a.osc&&a.osc.has(k))||(b.osc&&b.osc.has(k))});
  const osig=f=>JSON.stringify([true,false].map(p=>{const r=sim(f,p);return[st.show.map(n=>V(n,r)+(isFl(n,r)?'f':'')),rk.map(k=>(r.osc&&r.osc.has(k))?2:r.s[k]?1:0)]})),ok0=osig(st.f);
    // 成對(b、~b)的題目固定附上同元件另一型；其他題依比例附一組誘答對。單獨的成對元件不當誘答
-  const {A,Q}=qInfo(okSc),others=[],okd=x=>st.mode==='probe'||osig(x)!==ok0,plain=x=>!Q.includes(x)&&okd(x);
+  const {A,Q}=qInfo(okSc),others=[],okd=x=>st.mode==='probe'||osig(x)!==ok0,plain=x=>!Q.includes(x)&&okd(x)&&x!=='T2a'&&x!=='SU';
   if(Q.includes(b0))others.push(st.f[0]==='~'?b0:'~'+b0);
   else if(Math.random()<Math.min(1,2*Q.length/Math.max(1,A.length-2*Q.length))){const ok=sh(Q).filter(b=>okd(b)&&okd('~'+b)),b=ok.find(x=>rw.includes(x))||ok[0];if(b)others.push(b,'~'+b)}
   sh(rw).forEach(x=>{if(others.length<3&&plain(x))others.push(x)});
@@ -324,7 +336,7 @@ function draw(){st.mode=st.area==='bench'?'lab':(st.mode==='lab'?'probe':st.mode
  drawCkt(r,S);drawQ();$('tbl').innerHTML=wireTable(S);$('score').textContent=sc()}
 
 // ---- 向量梯形圖：由模擬用的電路資料自動繪製 ----
-const NW=34,EW=66,PH=44,NOS=/^(SDo|PB|R47|ON|K1a|K2a|K2c|M1a|M1c|W26b|T1a|T2a|A_|L1$|H2$|CHFS|CDFS|AH$)/;let lw=0;
+const NW=34,EW=66,PH=44,NOS=/^(SDo|PB|R47|ON|K1a|K2a|K2c|M1a|M1c|W26b|T1a|A_|L1$|H2$|CHFS|CDFS|AH$)/;let lw=0;
 const lbl=n=>n==='17'?'19':n==='A:T'?'T端子':n.includes(':')?n.split(':')[1]:({CH:'·',CD:'·',PBo:'·',HO:'·',C:'·',AR:'R端子',TA:'T1'}[n]||n.replace(/b$/,''));
 const maxE=()=>{lw=$('ckt').clientWidth||340;return Math.max(3,Math.min(7,Math.floor((lw-NW)/(NW+EW))))};
 const kindOf=id=>/^W(13|20|36|61)$/.test(id)?'wire':/^F(A?\d)$/.test(id)?'fuse':/^(CCH|HT)$/.test(id)?'cch':/^(RL\w*|GLs|GLT|GLP|YLX|YLA|YLF|WL)$/.test(id)?'lamp':byId[id][2]==='l'?'coil':/^OFF/.test(id)?'off':/^ON/.test(id)?'on':/^(O1|O2|O_)/.test(id)?'ol':id==='PB'?'sw':id==='O49'?'arc':id==='EMG'?'emg':/^(CHFS|CDFS)$/.test(id)?'flow':/^(W26|W26b|L1|H2|OT)$/.test(id)?'th':/^(LP|OP|DL|DH)$/.test(id)?'pr':/^T[13]a$/.test(id)?'tA':/^(T2a|C23)$/.test(id)?'tB':NOS.test(id)?'no':'nc';
@@ -334,28 +346,37 @@ function dmIcon(id,c,y,r){const on=!!(r&&r.s&&r.s[id]),open=id==='DM4'?!on:on,x=
 function hintHtml(v){const e=v.replace(/&/g,'&amp;').replace(/</g,'&lt;'),ps=e.replace(/([。；])(?![^(（]*[)）])/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean);let o='',op=false;
  ps.forEach(p=>{const m=p.match(/^【(.+?)】\s*(.*)$/);if(m){if(op)o+='</ul>';o+='<b>'+m[1]+'</b><ul>';op=true;if(m[2])o+='<li>'+m[2]+'</li>'}else{if(!op){o+='<ul>';op=true}o+='<li>'+p+'</li>'}});return o+(op?'</ul>':'')}
 (()=>{const H=$('hint'),D=$('hintd');Object.defineProperty(H,'textContent',{configurable:true,get:()=>H.dataset.raw||'',set:v=>{H.dataset.raw=v;H.innerHTML=hintHtml(v);if(D.dataset.a!==st.area){D.dataset.a=st.area;D.open=st.area==='quiz'&&innerWidth>=960}}})})();
+// ON／OFF 是瞬時按鈕：按下的畫面保留 0.6 秒
+const FLASH={},FT={};
+function flash(p){Object.keys(p||{}).forEach(k=>{if(/^(ON|OFF)(_|$)/.test(k)){FLASH[k]=1;clearTimeout(FT[k]);FT[k]=setTimeout(()=>{delete FLASH[k];draw()},600)}})}
+// 26W 依 PDF 畫成共點開關(9 共點；81 常閉、19 常開)，實線臂＝目前接通的一側
+function sw26(id,r){const y=Y0+3*RY,trip=!!(st.mode==='lab'&&r&&r.cs&&r.cs.W26===false),nc=id==='W26',on=nc!==trip,
+ c=(x,yy)=>`<circle class="sy" cx="${x}" cy="${yy}" r="3.7"/>`,to=nc?[90,y+14]:[112,y];
+ return `<g class="el${trip?' act':''}" data-loc="${id}"><title>${byId[id][1]}</title>${nc?c(90,y-14):''}${c(to[0],to[1])}<path class="sy" style="${on?'':'stroke-dasharray:3 3'}" d="M90 ${y-10}L${nc?`90 ${y+10}`:`109 ${y-3}`}"/>${nc?`<text class="lb" x="80" y="${y+4}" text-anchor="end">26W</text>`:''}</g>`}
 function symb(id,x,y,w,cl,cr,r){const e=byId[id],c=x+w/2,k=kindOf(id),L=k==='fuse'?e[1].replace(/^保險絲/,'').replace(/\(.*$/,''):e[1].split(' ')[0],hw=k==='lamp'?11:k==='coil'?17:12,P=d=>`<path class="sy" d="${d}"/>`,ci=(dx,rr)=>`<circle class="sy" cx="${c+dx}" cy="${y}" r="${rr||3.7}"/>`,cs=dx=>ci(dx,3);let b='';
- const act=st.mode==='lab'&&r&&r.cs&&(id in r.cs)&&k!=='wire'&&k!=='fuse'&&r.cs[id]===/^(SDo|PB|R47|ON|K1a|K2a|K2c|M1a|M1c|W26b|T[123]a|A_|L1$|H2$|CHFS|CDFS|AH$)/.test(id);
- const stc=st.mode==='lab'&&r&&r.cs&&(id in r.cs)&&!['wire','fuse','lamp','coil','cch'].includes(k)?r.cs[id]:null;
+ let act=st.mode==='lab'&&r&&r.cs&&(id in r.cs)&&k!=='wire'&&k!=='fuse'&&r.cs[id]===/^(SDo|PB|R47|ON|K1a|K2a|K2c|M1a|M1c|W26b|T[13]a|A_|L1$|H2$|CHFS|CDFS|AH$)/.test(id);
+ let stc=st.mode==='lab'&&r&&r.cs&&(id in r.cs)&&!['wire','fuse','lamp','coil','cch'].includes(k)?r.cs[id]:null;
+  if(st.mode==='lab'&&FLASH[id]){stc=k==='on';act=true}
+  const shut=stc===true,open=stc===false;
  if(k==='wire')b=`<line class="${cl}" x1="${c-12}" y1="${y}" x2="${c+12}" y2="${y}"/>`;
  else if(k==='fuse')b=`<rect class="sy" x="${c-12}" y="${y-5}" width="24" height="10"/>`+P(`M${c-12} ${y}H${c+12}`);
  else if(k==='cch')b=`<rect class="sy" x="${c-13}" y="${y-7}" width="26" height="14"/>`;
  else if(k==='lamp')b=`<g class="lamp ${r&&r.s[id]?(/^GL/.test(id)?'on lg':/^YL/.test(id)?'on ly':/^WL/.test(id)?'on lw':'on lr'):''}${r&&r.osc&&r.osc.has(id)?' osc':''}"><circle class="sy" cx="${c}" cy="${y}" r="11"/>`+P(`M${c-7.8} ${y-7.8}L${c-13} ${y-13}M${c+7.8} ${y-7.8}L${c+13} ${y-13}M${c-7.8} ${y+7.8}L${c-13} ${y+13}M${c+7.8} ${y+7.8}L${c+13} ${y+13}`)+'</g>';
  else if(k==='coil')b=`<circle class="sy ${r&&r.s[id]?'on':''}${r&&r.hp&&r.hp[id]?' pressed':''}${r&&r.osc&&r.osc.has(id)?' osc':''}" cx="${c}" cy="${y}" r="17"/>`+(DMICON&&/^DM[1-4]$/.test(id)?dmIcon(id,c,y,r):'');
- else if(k==='off')b=ci(-8.3)+ci(8.3)+P(stc===false?`M${c-11.6} ${y-9.4}H${c+11.6}M${c} ${y-9.4}V${y-17}`:`M${c-12} ${y+4}H${c+12}M${c} ${y-5}V${y+4}`);
- else if(k==='on')b=ci(-8.3)+ci(8.3)+P(stc===true?`M${c-11.6} ${y}H${c+11.6}M${c} ${y}V${y-8}M${c-5} ${y-8}H${c+5}`:`M${c-11.6} ${y-9.4}H${c+11.6}M${c} ${y-9.4}V${y-17}`);
- else if(k==='ol')b=ci(-9)+ci(9)+P(`M${c-3.5} ${y-3.5}L${c+3.5} ${y+3.5}M${c-3.5} ${y+3.5}L${c+3.5} ${y-3.5}`);
- else if(k==='arc')b=ci(-10)+ci(10)+P(`M${c-7} ${y-5}V${y}A7 8 0 0 0 ${c+7} ${y}V${y-5}`);
- else if(k==='emg')b=ci(-9)+ci(9)+P(`M${c-6} ${y}H${c+6}M${c} ${y}V${y-8}M${c-7} ${y-8}A7 5 0 0 1 ${c+7} ${y-8}Z`);
- else if(k==='flow')b=ci(-9)+ci(9)+P(`M${c+9} ${y}L${c-9} ${y-11}M${c} ${y-5.5}V${y+7}M${c-6} ${y+7}H${c+9}L${c-6} ${y+13}Z`);
- else if(k==='sw')b=ci(-9)+ci(9)+P(`M${c-7} ${y-2}L${c+8} ${y-11}`);
- else if(k==='th')b=ci(-9)+ci(9)+P(`M${c-9} ${y}L${c+8} ${y-4}M${c-1} ${y-2}V${y+4}H${c+3}V${y+8}H${c-2}`);
- else if(k==='pr')b=ci(-9)+ci(9)+P(`M${c-9} ${y}L${c+8} ${y-4}M${c} ${y-2}V${y+6}M${c-4} ${y+11}A4 4.5 0 0 1 ${c+4} ${y+11}Z`);
- else if(k==='tA')b=cs(-9)+cs(9)+P(`M${c-9} ${y-7.5}H${c+9}M${c-3.5} ${y-7.5}L${c} ${y-12.5}L${c+3.5} ${y-7.5}`);
- else if(k==='tB')b=cs(-9)+cs(9)+P(`M${c-9} ${y+3.2}H${c+9}M${c-4} ${y+3.2}L${c} ${y-3}L${c+4} ${y+3.2}`);
- else b=P(`M${c-9} ${y-9}V${y+9}M${c+9} ${y-9}V${y+9}${k==='no'?'':`M${c-14} ${y+10}L${c+14} ${y-12}`}`);
- if(stc===true&&k!=='on'&&k!=='off')b+=P(`M${c-9} ${y}H${c+9}`);
- return `<g class="el${act?' act':''}" data-loc="${id}"><title>${e[1]}</title><line class="${cl}" x1="${x}" y1="${y}" x2="${c-hw}" y2="${y}"/><line class="${cr}" x1="${c+hw}" y1="${y}" x2="${x+w}" y2="${y}"/>${b}${k==='lamp'||k==='coil'?`<text class="lb" style="font-size:${k==='coil'?(L.length>3?11.5:13):11}px" x="${c}" y="${y+4}" text-anchor="middle">${L}</text>`:`<text class="lb" x="${id==='W13'&&DMICON?c-8:c}" y="${y-(k==='on'?24:w===FW&&/^(W20|DH)$/.test(id)?33:18)}" text-anchor="${id==='W13'&&DMICON?'start':'middle'}">${L}</text>`}</g>`}
+ else if(k==='off')b=ci(-8.3)+ci(8.3)+P(open?`M${c-12} ${y+10}H${c+12}M${c} ${y+1}V${y+10}`:`M${c-12} ${y+4}H${c+12}M${c} ${y-5}V${y+4}`);
+  else if(k==='on')b=ci(-8.3)+ci(8.3)+P(shut?`M${c-11.6} ${y}H${c+11.6}M${c} ${y}V${y-8}M${c-5} ${y-8}H${c+5}`:`M${c-11.6} ${y-9.4}H${c+11.6}M${c} ${y-9.4}V${y-17}`);
+  else if(k==='ol'){const q=open?y-9:y;b=ci(-9)+ci(9)+P(`M${c-3.5} ${q-3.5}L${c+3.5} ${q+3.5}M${c-3.5} ${q+3.5}L${c+3.5} ${q-3.5}`)}
+  else if(k==='arc'){const q=open?y+7:y;b=ci(-10)+ci(10)+P(`M${c-7} ${q-5}V${q}A7 8 0 0 0 ${c+7} ${q}V${q-5}`)}
+  else if(k==='emg'){const q=open?y+7:y;b=ci(-9)+ci(9)+P(`M${c-6} ${q}H${c+6}M${c} ${q}V${y-8}M${c-7} ${y-8}A7 5 0 0 1 ${c+7} ${y-8}Z`)}
+  else if(k==='flow')b=ci(-9)+ci(9)+P((shut?`M${c+9} ${y}L${c-9} ${y-3.5}M${c} ${y-2}`:`M${c+9} ${y}L${c-9} ${y-11}M${c} ${y-5.5}`)+`V${y+7}M${c-6} ${y+7}H${c+9}L${c-6} ${y+13}Z`);
+  else if(k==='sw')b=ci(-9)+ci(9)+P(shut?`M${c-9} ${y-3.5}H${c+9}`:`M${c-7} ${y-2}L${c+8} ${y-11}`);
+  else if(k==='th')b=ci(-9)+ci(9)+P((open?`M${c-9} ${y}L${c+7} ${y-12}M${c-1} ${y-6}`:`M${c-9} ${y}L${c+8} ${y-4}M${c-1} ${y-2}`)+`V${y+4}H${c+3}V${y+8}H${c-2}`);
+  else if(k==='pr')b=ci(-9)+ci(9)+P((open?`M${c-9} ${y}L${c+7} ${y-12}M${c} ${y-7}`:`M${c-9} ${y}L${c+8} ${y-4}M${c} ${y-2}`)+`V${y+6}M${c-4} ${y+11}A4 4.5 0 0 1 ${c+4} ${y+11}Z`);
+  else if(k==='tA'){const q=shut?y-3.2:y-7.5;b=cs(-9)+cs(9)+P(`M${c-9} ${q}H${c+9}M${c-3.5} ${q}L${c} ${q-5}L${c+3.5} ${q}`)}
+  else if(k==='tB'){const q=open?y+11:y+3.2;b=cs(-9)+cs(9)+P(`M${c-9} ${q}H${c+9}M${c-4} ${q}L${c} ${q-6.2}L${c+4} ${q}`)}
+  else{const bars=P(`M${c-9} ${y-9}V${y+9}M${c+9} ${y-9}V${y+9}`);
+   b=(k==='no'&&shut?`<rect class="sy" style="fill:var(--ok)" x="${c-9}" y="${y-9}" width="18" height="18"/>`:'')+bars+(k==='no'||open?'':P(`M${c-14} ${y+10}L${c+14} ${y-12}`))}
+  return `<g class="el${act?' act':''}" data-loc="${id}"><title>${e[1]}</title><line class="${cl}" x1="${x}" y1="${y}" x2="${c-hw}" y2="${y}"/><line class="${cr}" x1="${c+hw}" y1="${y}" x2="${x+w}" y2="${y}"/>${b}${k==='lamp'||k==='coil'?`<text class="lb" style="font-size:${k==='coil'?(L.length>3?11.5:13):11}px" x="${c}" y="${y+4}" text-anchor="middle">${L}</text>`:`<text class="lb" x="${id==='W13'&&DMICON?c-8:c}" y="${y-(k==='on'?24:w===FW&&/^(W20|DH)$/.test(id)?33:18)}" text-anchor="${id==='W13'&&DMICON?'start':'middle'}">${L}</text>`}</g>`}
 function nodeSvg(n,c,y,sd){const a=st.red===n,k=st.blk===n,lx=sd>0?c+6:sd<0?c-6:c,an=sd>0?'start':sd<0?'end':'middle';
  return `<g class="nd" data-n="${n}" data-loc="${n}"><title>${nm(n)}</title><circle cx="${c}" cy="${y}" r="13" fill="transparent"/><circle class="${a?'dr':k?'db':'dn'}" cx="${c}" cy="${y}" r="${a||k?7:4}"/><text class="lb" x="${lx}" y="${y+22}" text-anchor="${an}">${lbl(n)}</text>${a||k?`<text class="mk" x="${c}" y="${y-11}" text-anchor="middle">${a?'紅':'黑'}</text>`:''}</g>`}
 function ladder(row,r,brs,rs){brs=brs||[];const rr=rs||r;const ME=maxE(),W=(ME+1)*NW+ME*EW+6,col=n=>r?(isAmb(n,r)?'amb':V(n,r)===220?'hot':'cold'):'nt',L=[];let cur=[],ne=0;
@@ -438,12 +459,17 @@ function buildLay(L){const M={segs:[],nodes:[],els:[],xr:L.xr||XR,W:L.W,H:Y0+(Ma
     M.segs.push([a.name,a.x,y,c.x-d*FW/2,y],[b.name,c.x+d*FW/2,y,b.x,y])}else M.nodes.push({n:c.name,x:c.x,y,fl:c.fl})})});
  L.vert.forEach(([n,x,ra,rb])=>{for(let r=ra;r<rb;r++)M.segs.push([n,x,Y0+r*RY,x,Y0+(r+1)*RY])});return M}
 const LAYM={};Object.keys(LAY).forEach(k=>LAYM[k]=buildLay(LAY[k]));
+(()=>{const M=LAYM.main,y2=Y0+2*RY,y=y2+RY,y4=y+RY,inx=v=>v>=90&&v<=150,iny=v=>v>=y2&&v<=y4;
+ M.segs=M.segs.filter(([n,a,b,c,d])=>!(/^(9|17|81)$/.test(n)&&inx(a)&&inx(c)&&iny(b)&&iny(d)&&!(b===y2&&d===y2)));
+ M.segs.push(['9',90,y2,90,y-14],['81',90,y+14,90,y4],['81',90,y4,150,y4],['17',112,y,150,y]);
+ M.nodes=M.nodes.filter(n=>!(n.n==='9'&&n.y>=y));
+ M.els.forEach(e=>{if(e.id==='W26'){e.x=90;e.y=y}if(e.id==='W26b'){e.x=112;e.y=y}})})();
 function nodeF(n){const a=st.red===n.n,k=st.blk===n.n,j=n.fl.includes('j'),lx=n.fl.includes('r')?n.x+6:n.fl.includes('l')?n.x-6:n.x,
  an=n.fl.includes('r')?'start':n.fl.includes('l')?'end':'middle',ly=n.fl.includes('r')||n.fl.includes('l')?n.y+18:n.y+22,lab=j||n.fl.includes('h')||NONUM[n.n]?'':lbl(n.n);
  return `<g class="nd" data-n="${n.n}" data-loc="${n.n}"><title>${nm(n.n)}</title><circle cx="${n.x}" cy="${n.y}" r="${j?9:13}" fill="transparent"/><circle class="${a?'dr':k?'db':'dn'}" cx="${n.x}" cy="${n.y}" r="${a||k?7:j?2.6:4}"/>${lab?`<text class="lb" x="${lx}" y="${ly}" text-anchor="${an}">${lab}</text>`:''}${a||k?`<text class="mk" x="${n.x}" y="${n.y-11}" text-anchor="middle">${a?'紅':'黑'}</text>`:''}</g>`}
 function renderFull(M,r,rr){const col=n=>r?(isAmb(n,r)?'amb':V(n,r)===220?'hot':'cold'):'nt';let s='',d='';
  M.segs.forEach(([n,x1,y1,x2,y2])=>s+=`<line class="${col(n)}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`);
- DMICON=true;try{M.els.forEach(e=>{s+=symb(e.id,e.x-FW/2,e.y,FW,e.d>0?col(e.a):col(e.b),e.d>0?col(e.b):col(e.a),rr)})}finally{DMICON=false}
+ DMICON=true;try{M.els.forEach(e=>{s+=/^W26b?$/.test(e.id)?sw26(e.id,rr):symb(e.id,e.x-FW/2,e.y,FW,e.d>0?col(e.a):col(e.b),e.d>0?col(e.b):col(e.a),rr)})}finally{DMICON=false}
  M.nodes.forEach(n=>d+=nodeF(n));
  const nt=M.notes.map(([row,t])=>`<text class="lb" x="${M.xr+12}" y="${Y0+row*RY+4}" style="fill:var(--mut)">${t}</text>`).join('');
  const w=['100%','max(100%,720px)','max(140%,1000px)','max(190%,1350px)'][zOf()+1];
@@ -597,7 +623,8 @@ function labLayer(L,key,ids,isOn){const sv=$('ckt').querySelector('svg.fsvg');if
  sv.insertAdjacentHTML('beforeend',LAYM[key].els.map(e=>{let h='';
   if(ids.includes(e.id)){const on=isOn(e.id);
    h+=`<rect class="hit${on?' trp':''}${L.fx===e.id?' fx':''}" data-el="${e.id}" x="${e.x-14}" y="${e.y-17}" width="28" height="34"><title>${byId[e.id][1]}：${e.id==='OT'?'點一下模擬「油壓建立不起來」(H 加熱滿時間後 OT 才打開)，再點一下恢復油壓或復歸':'點一下操作'}${on?'(已'+on+'，再點一下復歸或復位)':''}</title></rect>`;
-   if(on)h+=`<g class="tb"><line x1="${e.x-15}" y1="${e.y-13}" x2="${e.x+15}" y2="${e.y+13}"/><line x1="${e.x-15}" y1="${e.y+13}" x2="${e.x+15}" y2="${e.y-13}"/><rect x="${e.x-21}" y="${e.id==='OT'?e.y+30:e.y-66}" width="42" height="17" rx="4"/><text x="${e.x}" y="${e.id==='OT'?e.y+43:e.y-53}">${on}</text></g>`}
+   if(on&&e.id==='W26')h+=`<g class="tb"><rect x="${e.x-58}" y="${e.y+10}" width="42" height="17" rx="4"/><text x="${e.x-37}" y="${e.y+23}">${on}</text></g>`;
+   else if(on)h+=`<g class="tb"><rect x="${e.x-21}" y="${e.id==='OT'?e.y+30:e.y-66}" width="42" height="17" rx="4"/><text x="${e.x}" y="${e.id==='OT'?e.y+43:e.y-53}">${on}</text></g>`}
   if(L.chg&&L.chg[e.id])h+=`<rect class="fl ${L.chg[e.id]}" x="${e.x-27}" y="${e.y-21}" width="54" height="42" rx="6"/>`;return h}).join(''));L.chg={};L.fx=null}
 const labBanner=L=>{if(ohmOn()){const nm=id=>byId[id]?byId[id][1].replace(/\(.*$/,'').trim():id;return `<div class="lbn" style="min-height:4.4em">Ω 斷電量測：${OHP.size||(st.area==='bench'&&st.sec==='main'&&(LAB.emg||LAB.pb))?'已按下 '+[...new Set([...OHP,...(st.area==='bench'&&st.sec==='main'?[LAB.emg&&'EMG',LAB.pb&&'PB'].filter(Boolean):[])])].map(nm).join('、'):'沒有按下任何按鈕'}。<br>點 ON／OFF(圖上或右側按鈕)切換按住／放開，再點紅棒、黑棒量電阻。<br>本模擬假設 23C 接點斷電時仍依溫度設定保持閉合。</div>`}const t=L.log[0]||'點圖上的元件操作，或用右側按鈕';return `<div class="lbn${/跳脫|跨接|按下|逆相/.test(t)&&!/復歸|復位/.test(t)?' t':/復歸|復位/.test(t)?' r':''}">${t}</div>`};
 const labLog=L=>'<b>事件紀錄</b><div class="lg">'+(L.log.length?L.log.map(x=>'<div>'+x+'</div>').join(''):'<div class="m">尚無紀錄</div>')+'</div>';
@@ -613,14 +640,14 @@ function stnInit(rf){rf=rf||(LAB&&LAB.rf)||'R-22';const R=RFG[rf];
  LABX=mk({c:{AH:85,EX:85},set:{AH:120,EX:120},sd:false,fd:false,rev:false,lat:{},force:{}});
  DIB={c:{hp:14,lp:5.5,wt:12,cur:85},set:{hp:19,lp:3.2,fr:3.3,cur:120},t49:false,hot:false,tlo:false,lo:false,rm:false,force:new Set(),pk:null,pr:null,pb:null};
  stnRun({},false,'')}
-function stnRun(pr,rs,label){const L=LAB,A=LABA,X=LABX,c=L.c,S=L.set,old=STN.s,ol={...L.lat,...A.lat,...X.lat};
+function stnRun(pr,rs,label){if(label!=='boot')flash(pr);const L=LAB,A=LABA,X=LABX,c=L.c,S=L.set,old=STN.s,ol={...L.lat,...A.lat,...X.lat};
    L.tm.h=Math.min(L.tm.h||0,S.hd);STN.tm0.h=Math.min(STN.tm0.h||0,S.hd);
  LABDEV.forEach(([id,,fn,man])=>{if(fn(c,S)||L.force[id])L.lat[id]=1;else if(!man||rs===true||rs==='main'||rs===id)delete L.lat[id];if(man)delete L.force[id]});
  AUXD.forEach(id=>{if(A.c[id.slice(2)]>=A.set[id.slice(2)]||A.force[id])A.lat[id]=1;else if(rs===true||rs==='aux'||rs===id)delete A.lat[id];delete A.force[id]});
  [['O_AH','AH'],['O_EX','EX']].forEach(([id,k])=>{if(X.c[k]>=X.set[k]||X.force[id])X.lat[id]=1;else if(rs===true||rs==='air'||rs===id)delete X.lat[id];delete X.force[id]});
  if(A.rev)A.lat.R47=1;else delete A.lat.R47;
  const base={L1:c.wt>S.tc,EMG:!L.emg,PB:L.pb,SDc:!X.sd,SDo:!!X.sd,FD:!X.fd,R47B:!X.rev};LABDEV.forEach(d=>base[d[0]]=!L.lat[d[0]]);base.W26b=!base.W26;if(c.oil<=S.oil||L.oilFail)base.OP=true;[...AUXD,'R47','O_AH','O_EX'].forEach(id=>base[id]=!(A.lat[id]||X.lat[id]));
- const tmo=t=>({T1a:t.a>=1.1,T2a:t.b>=2,C23:!t.done,T3a:t.done});
+ const tmo=t=>({T1a:t.a>=1.1,T2a:t.b<2,C23:!t.done,T3a:t.done});
    if(STN.tm0.h>=S.hd||(STN.lat0&&STN.tm0.h>S.hd*.5))STN.lat0=1;else if(rs===true||rs==='main'||rs==='OT')STN.lat0=0;
   STN.base=base;const F=STN.flt.size?STN.flt:null;
   const calc=(p,s,s0)=>{const o={...base,...tmo(L.tm)};STK=STN.stk.size?STN.stk:null;SWP=STN.swp.size?STN.swp:null;OVR={...o,...p};let r=run(F,false,s,0);OVR=o;r=run(F,false,r.s,0);OVR=null;STK=null;SWP=null;
@@ -712,10 +739,10 @@ function labPanel(){const L=LAB,c=L.c,S=L.set;
 <h4>保護測試</h4><div class="grp">${btn('emg',L.emg?'EMG 復位':'EMG 按下',L.emg)}${btn('pb','PB 泵集切換',L.pb)}${btn('t49','49C 測試鈕',c.t49)}${btn('rst','保護復歸')}${btn('clr','全部重設')}${btn('mute',LMUTE?'聲音：關':'聲音：開',!LMUTE)}</div>
 <h4>現場條件(放開滑桿後生效)</h4>${LSL.map(([k,n,a,b,p,u])=>k==='cur'?curRow(k,'data-lc','lv_',c[k],RATED.r.CMP,n):`<div class="cr"><label>${n}　<input type="range" data-lc="${k}" min="${a}" max="${b}" step="${p}" value="${c[k]}"> <b id="lv_${k}">${c[k]}</b> ${u}</label></div>`).join('')}
 <h4>保護元件(動作點可改)</h4><table>${rows.map(([id,n,k,u])=>`<tr><td>${n}</td><td>${k==='cur'?setIn('data-ls','cur',S.cur,relayA('CMP','r'))+'<br><span class="m">'+setTx(S.cur)+'</span>':k?`<input type="number" step="0.1" data-ls="${k}" value="${S[k]}"> ${u}`:'—'}</td><td>${stat(id)}</td></tr>`).join('')}</table>
-<details class="m" style="margin-top:6px"><summary>注意事項（預設假設與時序）</summary>復歸方式(手動或自動)、63L 動作點、過載整定值是預設假設，PDF 沒有規定，請依考場實機確認。<br>過載整定 = 額定電流 × 1.15～1.25 倍，預設取中值 1.20 倍(PDF 附表只寫「依設備容量設定」)。往復式壓縮機額定 90 A(YY 起動)，每顆 51C 只見半個繞組電流，整定 = 90 × 1.20 ÷ 2 = 54.0 A；電流滑桿的「% 額定」是壓縮機線電流占額定的比例，與整定欄位的「= % 額定」同一基準。實機測試不可短接保護開關強迫開機(評審表直接不及格)。<br>63Q 油壓開關是延時型：油壓差低於設定，OP 維持閉合，52C1 吸合後 H 通電加熱，滿動作時間 OT 才打開(實機依型號約 1～2 分鐘，以考場實機銘牌為準；測試台縮短為 8 秒，可改)；油壓正常則 OP 打開，H 不加熱。<br>時序依圖：2C1 1.1 秒、2C2 2 秒(Y-Y 與 20SU 依序通電)；3X2 通電而 52C1、52C2 未同時吸合超過 3 秒，2C3 鎖定異常；按 EMG，或停冰水泵、冷卻水泵、送風機等切斷 81 號線才能解除。<br>63D 低壓等自動復歸型：3X2 仍通電時，跳脫約 1.8 秒以上，即使條件恢復仍會 2C3 鎖定。<br>預設 63D 低壓動作點高於 63L(0.4)，降壓時 63D 先跳脫；要單獨看 63L 停機，把 63D 低壓動作點改到 0.4 以下。<br>保護跳脫後 3X2 仍通電時，2C3 會跟著鎖定(依接線如此)。解除順序：排除原因 → 保護復歸 → EMG 按下再復位 → 按 ON；保護未復歸就按 ON，約 3 秒後會再鎖定。<br>63Q 動作時間欄清空或 ≤0 回到預設 8 秒，0～1 之間取 1 秒。<br>運轉中插入 A/B 接錯造成跳動時，計時凍結在當時的值，不歸零。<br>只有「與正常對照」那一側跳 OT(本側未跳脫)時，按「保護復歸」才清得掉；點圖上 63Q 只會切換模擬油壓。<br>「停機原因」的優先序：跳動、保護跳脫＋2C3(並列)、63Q、2C3、運轉中、保護閂鎖(可並列)、EMG、未啟動、溫控；排除一項後請再看一次。</details></div>`}
+<details class="m" style="margin-top:6px"><summary>注意事項（預設假設與時序）</summary>復歸方式(手動或自動)、63L 動作點、過載整定值是預設假設，PDF 沒有規定，請依考場實機確認。<br>過載整定 = 額定電流 × 1.15～1.25 倍，預設取中值 1.20 倍(PDF 附表只寫「依設備容量設定」)。往復式壓縮機額定 90 A(YY 起動)，每顆 51C 只見半個繞組電流，整定 = 90 × 1.20 ÷ 2 = 54.0 A；電流滑桿的「% 額定」是壓縮機線電流占額定的比例，與整定欄位的「= % 額定」同一基準。實機測試不可短接保護開關強迫開機(評審表直接不及格)。<br>63Q 油壓開關是延時型：油壓差低於設定，OP 維持閉合，52C1 吸合後 H 通電加熱，滿動作時間 OT 才打開(實機依型號約 1～2 分鐘，以考場實機銘牌為準；測試台縮短為 8 秒，可改)；油壓正常則 OP 打開，H 不加熱。<br>時序依圖：2C1 1.1 秒、2C2 2 秒(Y-Y 依序通電；20SU 啟動即通電，2 秒後斷電)；3X2 通電而 52C1、52C2 未同時吸合超過 3 秒，2C3 鎖定異常；按 EMG，或停冰水泵、冷卻水泵、送風機等切斷 81 號線才能解除。<br>63D 低壓等自動復歸型：3X2 仍通電時，跳脫約 1.8 秒以上，即使條件恢復仍會 2C3 鎖定。<br>預設 63D 低壓動作點高於 63L(0.4)，降壓時 63D 先跳脫；要單獨看 63L 停機，把 63D 低壓動作點改到 0.4 以下。<br>保護跳脫後 3X2 仍通電時，2C3 會跟著鎖定(依接線如此)。解除順序：排除原因 → 保護復歸 → EMG 按下再復位 → 按 ON；保護未復歸就按 ON，約 3 秒後會再鎖定。<br>63Q 動作時間欄清空或 ≤0 回到預設 8 秒，0～1 之間取 1 秒。<br>運轉中插入 A/B 接錯造成跳動時，計時凍結在當時的值，不歸零。<br>只有「與正常對照」那一側跳 OT(本側未跳脫)時，按「保護復歸」才清得掉；點圖上 63Q 只會切換模擬油壓。<br>「停機原因」的優先序：跳動、保護跳脫＋2C3(並列)、63Q、2C3、運轉中、保護閂鎖(可並列)、EMG、未啟動、溫控；排除一項後請再看一次。</details></div>`}
 function drawLab(){if(!STN)stnInit();if(st.sec==='aux')return drawLabA();if(st.sec==='air')return drawLabX();if(st.sec==='spm')return drawLabD();if(!LAB)labInit();const L=LAB,r=L.r,S=SEC.main;st.ans=1;
  $('mcard').style.display='';$('ckt').parentElement.style.display='';$('bT').style.display=$('bClr').style.display='';
- $('ct').textContent='保護測試台電路圖';$('hint').textContent='可直接點電路圖上的元件操作：ON、OFF 按一下，EMG、PB 點一下切換；保護元件(63D、63L、63Q、26W、51C、49C)點一下模擬動作跳脫，已跳脫的再點一下就是復歸(手動復歸型須條件已回復正常)。跳脫後量測找出動作的保護：點圓點(線號)，第一點紅棒、第二點黑棒；開路的保護接點兩端會是 220V 與 0V。紅=220V、藍=0V。符號會隨狀態變化(按鈕按下畫成閉合、接點閉合畫出橋接線)；綠色符號=接點狀態與圖面常態不同(吸合、按下或跳脫)。';
+ $('ct').textContent='保護測試台電路圖';$('hint').textContent='可直接點電路圖上的元件操作：ON、OFF 按一下，EMG、PB 點一下切換；保護元件(63D、63L、63Q、26W、51C、49C)點一下模擬動作跳脫，已跳脫的再點一下就是復歸(手動復歸型須條件已回復正常)。跳脫後量測找出動作的保護：點圓點(線號)，第一點紅棒、第二點黑棒；開路的保護接點兩端會是 220V 與 0V。紅=220V、藍=0V。符號依實際狀態畫：A 接點閉合時填滿、B 接點打開時斜線消失、開關移動接點臂、按鈕按下會下移；綠色符號=接點狀態與圖面常態不同(吸合、按下或跳脫)。';
  $('hint').textContent+=FHINT;$('sym').innerHTML='<b>'+labWhy()+'</b>';
  $('chips').innerHTML=S.keys.map(k=>`<span><i class="${r.s[k]?'on':''}"></i>${SHOW[k]}</span>`).join('')+`<span><i class="${r.s.GLs?'on':''}"></i>GL停止燈</span><span><i class="${r.s.YLA?'on':''}"></i>YL異常燈</span>`+LP.main.map(k=>`<span><i class="${r.s[k]?'on':''}"></i>${LN[k]}</span>`).join('');
  drawCkt(r,S);
@@ -743,7 +770,7 @@ function auxPanel(){const L=LABA,rt=RATED[mtk()];
 <div class="m" style="margin-top:6px">復歸方式與整定值為預設假設，請依考場實機確認。</div></div>`}
 function drawLabA(){if(!LABA)auxInit();const L=LABA,r=L.r,S=SEC.aux;st.ans=1;
  $('mcard').style.display='';$('ckt').parentElement.style.display='';$('bT').style.display=$('bClr').style.display='';
- $('ct').textContent='輔機功能與保護測試電路圖';$('hint').textContent='正常功能測試：按圖上的 ON 啟動(88 吸合並自保，RL 亮)、按 OFF 停止。保護測試：點 51 過載模擬跳脫，已跳脫的再點一下復歸；點 47R 切換逆相序。點圓點(線號)可量測，紅=220V、藍=0V。符號會隨狀態變化(按鈕按下畫成閉合、接點閉合畫出橋接線)；綠色符號=接點狀態與圖面常態不同(吸合、按下或跳脫)。';
+ $('ct').textContent='輔機功能與保護測試電路圖';$('hint').textContent='正常功能測試：按圖上的 ON 啟動(88 吸合並自保，RL 亮)、按 OFF 停止。保護測試：點 51 過載模擬跳脫，已跳脫的再點一下復歸；點 47R 切換逆相序。點圓點(線號)可量測，紅=220V、藍=0V。符號依實際狀態畫：A 接點閉合時填滿、B 接點打開時斜線消失、開關移動接點臂、按鈕按下會下移；綠色符號=接點狀態與圖面常態不同(吸合、按下或跳脫)。';
  $('hint').textContent+=FHINT;$('sym').innerHTML='<b>'+auxWhy()+'</b>';
  $('chips').innerHTML=S.keys.map(k=>`<span><i class="${r.s[k]?'on':''}"></i>${SHOW[k]}</span>`).join('')+LP.aux.map(k=>`<span><i class="${r.s[k]?'on':''}"></i>${LN[k]}</span>`).join('');
  drawCkt(r,S);$('ckt').insertAdjacentHTML('afterbegin',labBanner(L));
@@ -807,7 +834,7 @@ function airPanel(){const X=LABX,s=STN.s;
 <details class="m" style="margin-top:6px"><summary>注意事項（推論與假設）</summary>偵煙復歸＝1→10 之間的常閉按鈕，是依電路推論(PDF 圖標為 OFF)，請依考場實機確認。復歸方式與整定值為預設假設。<br>額定電流取自電氣單線圖：送風機 25.4 A(10 Hp)、排煙機 2.1 A(1/2 Hp)；排煙機在往復式管路圖標 5 HP，以電氣單線圖為準。</details></div>`}
 function drawLabX(){const r=STN.r,S=SEC.air;st.ans=1;
  $('mcard').style.display='';$('ckt').parentElement.style.display='';$('bT').style.display=$('bClr').style.display='';
- $('ct').textContent='空氣側防災測試電路圖';$('hint').textContent='點圖上元件操作：ON/OFF 送風機；偵煙復歸鈕解除排煙機自保；SD 煙霧感測器點一下＝煙霧出現，再點＝消失；FD 防火開關、47R 逆相點一下切換；51 過載點一下模擬跳脫，再點復歸。點圓點(線號)可量測，紅=220V、藍=0V。符號會隨狀態變化(按鈕按下畫成閉合、接點閉合畫出橋接線)；綠色符號=接點狀態與圖面常態不同(吸合、按下或動作)。';
+ $('ct').textContent='空氣側防災測試電路圖';$('hint').textContent='點圖上元件操作：ON/OFF 送風機；偵煙復歸鈕解除排煙機自保；SD 煙霧感測器點一下＝煙霧出現，再點＝消失；FD 防火開關、47R 逆相點一下切換；51 過載點一下模擬跳脫，再點復歸。點圓點(線號)可量測，紅=220V、藍=0V。符號依實際狀態畫：A 接點閉合時填滿、B 接點打開時斜線消失、開關移動接點臂、按鈕按下會下移；綠色符號=接點狀態與圖面常態不同(吸合、按下或動作)。';
  $('hint').textContent+=FHINT;
  $('sym').innerHTML='<b>'+airWhy()+'</b>';
  $('chips').innerHTML=S.keys.map(k=>`<span><i class="${r.s[k]?'on':''}"></i>${SHOW[k]}</span>`).join('')+LP.air.map(k=>`<span><i class="${r.s[k]?'on':''}"></i>${LN[k]}</span>`).join('');
@@ -850,7 +877,7 @@ function drawLabD(){const D=DIB;st.ans=1;
  const open=e=>!diClosed(e),rn=D.pr,bn=D.pb,rv=rn?gOhm(rn,bn||'GND',open):null;
  $('ckt').innerHTML=labBanner(LAB)+Object.keys(CIR).map(d=>{const on=diOn(d);
   return `<div class="dirow" style="margin:10px 0"><div><span class="di ${on?'':'off'}">${d}</span> <b>${DIM[d]}</b>${D8N(d)} <span class="m">${on?'白燈(閉路)':'黑燈(開路)'}</span></div><div class="loop" data-loc="${d}"><div class="lb2"><span class="e g">控制板<br>${d} 端子</span></div>`+nl(d).map((n,i)=>{const id=CIR[d][i],bad=(STN.flt.has(id)||STN.stk.has(id))&&!STN.hid.has(id),act=D.force.has(id),selR=n.node===rn,selB=!!bn&&n.node===bn;
-   return `<div class="seg"><div class="ptw"><button class="n ${selR?'r':''} ${selB?'b':''}" data-bp="${n.id}">${i+1}</button>${selR?`<div class="rd ${rv==='OL'?'rl':'rk'}">${rv==='OL'?'OL':rv}</div>`:'<div class="rd">&nbsp;</div>'}</div><div class="ln"></div><div class="ew"><button class="e ${diClosed(id)?'':'opn'}${bad?' flt':''}${act?' act':''}" data-be="${id}">${elL(id)}${bad?(STN.stk.has(id)?' 黏':' ✕'):''}${act?' ◆':''}</button><div class="rd">&nbsp;</div></div><div class="ln"></div></div>`}).join('')+`<div class="lb2"><span class="e g">GND</span></div></div></div>`}).join('');
+   return `<div class="seg"><div class="ptw"><button class="n ${selR?'r':''} ${selB?'b':''}" data-bp="${n.id}">${i+1}</button>${selR?`<div class="rd ${rv==='OL'?'rl':'rk'}">${rv==='OL'?'OL':rv}</div>`:'<div class="rd">&nbsp;</div>'}</div><div class="ln"></div><div class="ew"><button class="e ${diClosed(id)?'':'opn'}${bad?' flt':''}${act?' act':''}" data-be="${id}">${diSym(id,diClosed(id))}${elL(id)}${bad?(STN.stk.has(id)?' 黏':' ✕'):''}${act?' ◆':''}</button><div class="rd">&nbsp;</div></div><div class="ln"></div></div>`}).join('')+`<div class="lb2"><span class="e g">GND</span></div></div></div>`}).join('');
  $('probe').innerHTML=rn?`<span class="n r">${nodeNm(rn)}</span> <span class="n b">${bn?nodeNm(bn):'GND'}</span>`:'<span class="n r">未選</span> <span class="n b">GND</span>';
  $('read').className=rn?'read rv':'read';$('read').textContent=rn?fmt(rv):'---';$('cnt').textContent='';
  $('q').innerHTML=fltPanel()+diPanel();$('ex').innerHTML=labLog(LAB);$('tbl').innerHTML=wireTableS();$('score').textContent=''}
@@ -897,7 +924,7 @@ function heatFx(){if(st.area!=='bench'||st.sec!=='main'||st.mode!=='lab'||!LAB)r
 function labTick(dt){const L=LAB,tm=L.tm,t0=STN.tm0,r=L.r;if(!r)return;
  heatFx();const hd=L.set.hd,fz=t=>[t.a>=1.1,t.b>=2,t.done,t.h>=hd,t.h>hd*.5],f0=fz(tm),g0=fz(t0);tickTm(tm,STN.s,dt,hd,r.osc);tickTm(t0,STN.s0,dt,hd,STN.r0&&STN.r0.osc);heatFx();
  const f1=fz(tm),g1=fz(t0);if(f0.join()===f1.join()&&g0.join()===g1.join())return;
- const rise=[f1[0]&&!f0[0]&&'2C1 計時 1.1 秒到(52C2 通電)',f1[1]&&!f0[1]&&'2C2 計時 2 秒到(20SU 通電)',f1[2]&&!f0[2]&&'2C3 計時 3 秒到：異常保護鎖定(81–21 打開，3X1 失電，YL 異常燈亮)',f1[3]&&!f0[3]&&'63Q 的 H 加熱滿 '+hd+' 秒：雙金屬片受熱，OT 打開，52C1 失電，壓縮機停機'].filter(Boolean);
+ const rise=[f1[0]&&!f0[0]&&'2C1 計時 1.1 秒到(52C2 通電)',f1[1]&&!f0[1]&&'2C2 計時 2 秒到(20SU 斷電)',f1[2]&&!f0[2]&&'2C3 計時 3 秒到：異常保護鎖定(81–21 打開，3X1 失電，YL 異常燈亮)',f1[3]&&!f0[3]&&'63Q 的 H 加熱滿 '+hd+' 秒：雙金屬片受熱，OT 打開，52C1 失電，壓縮機停機'].filter(Boolean);
  labRun({},false,rise.join('；'));L.fx=null;draw()}
 let LPAUSE=false,OHM=false;let _lt=performance.now();setInterval(()=>{const n=performance.now(),dt=Math.min((n-_lt)/1000,.5);_lt=n;if(st.mode==='lab'&&LAB&&!LPAUSE&&!ohmOn())labTick(dt)},100);
 // ---- 最上層分頁：出題練習 / 測試台(狀態互不影響；測試台只用 LAB、LABA，不動出題用的 st.f 等) ----
@@ -911,7 +938,7 @@ newQ();try{if(location.hash==='#bench')setArea('bench')}catch(_){}
 
 // ---- 測試台：暫停(空白鍵)、歐姆檔(斷電)、點擊反白 ----
 const OHREL={K1:1,K2:1,M1:1,M2:1,K_CT:1,K_WP:1,K_PP:1,K_CP:1,K_AH:1,K_EX:1},OHTM={T1:1,T2:1,T3:1};let OHSEC='';
-function ohmPress(bs){const ov={...(bs||STN.base),T1a:false,T2a:false,C23:true,T3a:false,CHFS:false,CDFS:false,AH:false},ps={};
+function ohmPress(bs){const ov={...(bs||STN.base),T1a:false,T2a:true,C23:true,T3a:false,CHFS:false,CDFS:false,AH:false},ps={};
  OHP.forEach(id=>{if(/^ON/.test(id))ov[id]=true;else if(/^OFF/.test(id))ov[id]=false;else if(id==='PB')ov.PB=true;else if(id==='EMG')ov.EMG=false;else if(id==='SD'){ov.SDc=false;ov.SDo=true}else if(id==='T1'){delete ov.T1a;ps.T1=1}else if(id==='T2'){delete ov.T2a;ps.T2=1}else if(id==='T3'){delete ov.T3a;ov.C23=false;ps.T3=1}else ps[id]=1});return{ov,ps}}
 function ohmItems(){const M=LAYM[st.sec];if(!M)return{b:[],r:[],t:[],s:[]};const ids=M.els.map(e=>e.id);return{b:ids.filter(id=>/^(ON|OFF)/.test(id)||id==='PB'||id==='EMG'),r:ids.filter(id=>OHREL[id]),t:ids.filter(id=>OHTM[id]),s:ids.includes('SDc')?['SD']:[]}}
 function ohmState(){return ohmCore(STN.flt.size?STN.flt:null,STN.stk.size?STN.stk:null,STN.swp.size?STN.swp:null,STN.base)}
