@@ -6,7 +6,7 @@
 @media(prefers-reduced-motion:no-preference){.flow svg line.hot{stroke-dasharray:7 5;animation:fd .7s linear infinite}}@keyframes fd{to{stroke-dashoffset:-12}}
 @media(prefers-reduced-motion:reduce){.hit.fx,.hit.trp,.fl{animation:none}}
 .lab .grp{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;margin:6px 0}.lab .lbtn{flex:0 0 auto;font:inherit;font-size:13px;line-height:1.2;min-height:32px;padding:4px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);cursor:pointer;text-align:center}.lab .lbtn:hover{border-color:var(--ac)}.lab .lbtn.on{background:var(--ac);border-color:var(--ac);color:#fff}
-.lab .mrow{border-bottom:1px solid var(--bd);padding:6px 0}.lab .mrow .mh{display:flex;justify-content:space-between}.lab .cr{margin-top:4px}.lab .cr label{display:flex;align-items:center;gap:8px;white-space:nowrap}.lab .cr input[type=range]{flex:1;min-width:0;width:auto}.lab .cv{text-align:right;font-size:13px;color:var(--mut);white-space:nowrap}.lab .sr{margin-top:4px;font-size:13px}
+.lab .mrow{border-bottom:1px solid var(--bd);padding:6px 0}.lab .mrow .mh{display:flex;justify-content:space-between}.lab .cr{margin-top:4px}.lab .cr label{display:flex;align-items:center;gap:8px;white-space:nowrap}.lab .cr input[type=range]{flex:1;min-width:0;width:0}.lab .cv{text-align:right;font-size:13px;color:var(--mut);white-space:nowrap}.lab .sr{margin-top:4px;font-size:13px}
 .lbn{position:sticky;left:0;max-width:100%;padding:6px 10px;border-radius:8px;margin-bottom:6px;font-size:14px;background:var(--bg);border-left:5px solid var(--bd)}.lbn.t{border-color:#dc2626;background:rgba(220,38,38,.14)}.lbn.r{border-color:#16a34a;background:rgba(22,163,74,.14)}
 .tb line{stroke:#dc2626;stroke-width:3;pointer-events:none}.tb rect{fill:#dc2626;pointer-events:none}.tb text{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle;pointer-events:none}.hit.trp{fill:rgba(220,38,38,.14)}
 #mpress{grid-column:1/-1;display:none;flex-wrap:wrap;justify-content:flex-start;gap:6px;align-items:center}#mpress .br{flex:0 0 100%;height:0}#mpress .m{flex:0 0 100%;font-size:12px}#mpress .g{flex:0 0 100%;font-size:12px;color:var(--mut);margin-top:4px}#mpress .m+.g{margin-top:0}#mpress .btn{flex:0 0 auto;width:auto;min-height:32px;padding:4px 12px;font-size:13px}.btn.rel:disabled{opacity:.4;cursor:default}.btn.pr{background:#7c3aed;color:#fff;border-color:#7c3aed}
@@ -96,7 +96,7 @@ g.pin{filter:drop-shadow(0 0 3px #dc2626) drop-shadow(0 0 8px #dc2626);animation
 .ongrp .lb{min-width:0}
 @media(max-width:959px){.ongrp{position:relative;box-sizing:border-box;padding-left:54px;min-height:40px}.ongrp .lb{position:absolute;left:0;top:0;height:40px;min-width:48px;display:flex;align-items:center}}
 @media(max-width:959px){.ongrp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%}.lab .lbtn,.lab.flt .lbtn{min-height:40px}}
-@media(max-width:389px){h1{font-size:15px;white-space:nowrap}#thm{font-size:12px;padding-left:8px;padding-right:8px}}
+@media(max-width:389px){h1{font-size:15px;white-space:nowrap}body.bench h1::after{display:block;content:'測試台'}#thm{font-size:12px;padding-left:8px;padding-right:8px}}
 #goq{width:100%;margin:4px 0;min-height:40px}#goq.float{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;margin:0;z-index:30;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 </style>
 </head><body><div id="pbanner">⏸ 已暫停：計時電驛停止前進，仍可量測與操作（按空白鍵繼續）</div>
@@ -105,7 +105,7 @@ g.pin{filter:drop-shadow(0 0 3px #dc2626) drop-shadow(0 0 8px #dc2626);animation
 <div class="grid">
 <div id="left">
  <div class="card"><b id="ct">量測用電路圖</b> <details id="hintd"><summary>操作說明</summary><div class="m" id="hint">滑鼠移到元件或線號可看圖上位置(本圖依 PDF 附圖重繪，非原圖)；點圓點(線號)量測，第一點紅棒、第二點黑棒。答題後線路會依電壓變色(紅=220V、藍=0V)</div></details><div id="vctl" class="vc"></div><div id="ckt"></div></div>
- <details class="card" id="tcard"><summary><b>線號對照表</b>(目前區段，點開查看；滑鼠移到列上會浮出位置預覽，點一下該列跳到電路圖，右下角可回到原位)</summary><div id="tbl" class="scroll"></div></details>
+ <div class="m" style="margin:6px 2px">接點後綴 /a 表示常開輔助接點；PDF 只標 3X1/a，其他（如 88CT/a）是本模擬的標法。</div><details class="card" id="tcard"><summary><b>線號對照表</b>(目前區段，點開查看；滑鼠移到列上會浮出位置預覽，點一下該列跳到電路圖，右下角可回到原位)</summary><div id="tbl" class="scroll"></div></details>
 </div>
 <div id="right">
  <div class="card"><div class="sym" id="sym"></div><div class="dots" id="chips"></div></div>
@@ -224,7 +224,7 @@ function pick(kk,th){if(!st.q[kk]||!st.q[kk].l.length){const l=th();st.q[kk]={l:
 // 螺旋式主機：控制板 DI 端子依圖 1b3（49C=D5、47R=D4、51C1=D3、63LP=D2、63HP=D1、遙控=D10、F.S=D8、26W=D7、LO=D6、故障回授=D9）。
 // 2026-12-19 依實機量測改為「節點＋元件」圖：D5、D6、D8、D9 經微電腦控制器排 #1-1 的端子(7、8、10、11)與共用的 0 端子；同一端子的上、下排螺絲是同一個電節點，所以「線或螺絲斷/鬆」各只算一個故障點。
 // D1–D4、D7 在機上尚未確認走線，沿用原本的簡化串聯模型。F.S 串聯順序採 CDFS→CHFS→A/H→A/H 黃線：實機量測 CHFS 下↔A/H 下只跨 A/H 接點，所以 A/H 在 CHFS 與 A/H 之間；PDF 標註文字「CDFS、A/H、CHFS」不一定是串聯順序；CDFS 與 CHFS 的先後尚未確認，畫面已註明。D10(遙控)沒有現場線，開路是本地控制的正常狀態，不列為故障。
-const SPE={S_HP:['63HP 高壓開關'],S_LP:['63LP 低壓開關'],S_51:['51C1 馬達過載'],S_47R:['47R 逆相保護'],S_T49:['保護器測試'],S_49C:['49C 內恆溫器保護'],S_TLO:['低油位測試'],S_LO:['LO 低油位開關'],S_26W:['26W 防凍開關'],S_CHFS:['CHFS 冰水流動開關'],S_CDFS:['CDFS 冷卻水流動開關'],S_AH:['A/H 空調箱接點'],S_RM:['遙控開/停機接點'],
+const SPE={S_HP:['63HP 高壓開關（PDF 標 61HP）'],S_LP:['63LP 低壓開關（PDF 標 61LP）'],S_51:['51C1 馬達過載'],S_47R:['47R 逆相保護'],S_T49:['保護器測試'],S_49C:['49C 內恆溫器保護'],S_TLO:['低油位測試'],S_LO:['LO 低油位開關'],S_26W:['26W 防凍開關'],S_CHFS:['CHFS 冰水流動開關'],S_CDFS:['CDFS 冷卻水流動開關'],S_AH:['A/H 空調箱接點'],S_RM:['遙控開/停機接點'],
  W_U7:['7上排 線或螺絲(控制板側)'],W_L7:['7下排 線或螺絲(現場側)'],W_U8:['8上排 線或螺絲(控制板側)'],W_L8:['8下排 線或螺絲(現場側)'],W_U10:['10上排 線或螺絲(控制板側)'],W_L10:['10下排 線或螺絲(現場側)'],W_U11:['11上排 線或螺絲(控制板側)'],
  W_U0A:['第1顆0上排 線或螺絲(控制板側)'],W_L0A:['第1顆0下排 線或螺絲(現場側)'],W_U0B:['第2顆0上排 線或螺絲(控制板側)'],W_L0B:['第2顆0下排 線或螺絲(現場側)'],W_U0C:['第3顆0上排 線或螺絲(控制板側)'],
  W_JMP:['跨接片 (端子 11 與第3顆 0 下排螺絲短接)'],W_HV:['A/H黃線 (6S 排下排 A/H 到第2顆 0)'],W_COM:['共同0V線 (第 1～3 顆 0 的上排匯流到 GND，D5、D6、D8、D9 共用)']};
@@ -415,7 +415,7 @@ const LAY={main:{W:1145,xl:940,xr:1000,
    [8,240,1,['P:42|j','A_CP','P:43|j','RL_CP@600','TA@R|j']]],
   vert:[['R1',180,0,7],['TA',XR,0,8],['P:12',240,1,2],['P:13',300,1,2],['P:22',240,3,4],['P:23',300,3,4],['P:32',240,5,6],['P:33',300,5,6],['P:42',240,7,8],['P:43',300,7,8]],
   notes:[[0,'輔機控制電源'],[1,'冷卻風扇 88CT'],[2,'RL 運轉燈'],[3,'冷卻水泵 88WP'],[4,'RL 運轉燈'],[5,'預備泵 88PP'],[6,'RL 運轉燈'],[7,'冰水泵 88CP'],[8,'RL 運轉燈']],
-  foot:'PDF 另有輔機主電路（NFBT、各泵 MS 接點與過載電驛、電壓電流表、47R 取樣）與 D-FUSE 取樣，不影響控制迴路，本模擬不納入。'},
+  foot:'PDF 另有輔機主電路（NFBT、各泵 88 主接點與過載電驛、電壓電流表、47R 取樣）與 D-FUSE 取樣，不影響控制迴路，本模擬不納入。'},
  air:{W:900,xl:540,xr:680,
   rungs:[
    [0,40,1,['R@40|l','F5@85','A:1@115|r']],[0,470,1,['T@470|l','R47B@500','A:T@530|r','F6@580','A:2@R|l']],
@@ -530,7 +530,7 @@ function wireTable(S){const info={};
   const nb=(j,a)=>{const x=row[j];if(x===undefined)return;(Array.isArray(x)?x:[x]).forEach(id=>{if(byId[id])a.add(byId[id][1].split(' ')[0])})};nb(i-1,o.L);nb(i+1,o.R)}));
  const kind=n=>NONUM[n]?'圖上無編號':n==='R'||n==='T'?'電源端':/b$/.test(n)||n==='20'||n==='36'?'有線號(導線兩端)':'有線號';
  return `<table class="wt"><tr><th>線號</th><th>圖上</th><th>位置：左邊元件 ↔ 右邊元件</th></tr>`+Object.keys(info).map(n=>{const o=info[n];return `<tr data-loc="${n}"><td><b>${nm(n)}</b></td><td>${kind(n)}</td><td>${[...o.L].join('、')||'電源'} ↔ ${[...o.R].join('、')||'回到 T'}</td></tr>`}).join('')+'</table>'}
-function wireTableS(){return `<table class="wt"><tr><th>DI</th><th>串聯元件(由控制板端子往 GND)</th></tr>`+Object.keys(CIR).map(d=>`<tr data-loc="${d}"><td><b>${d}</b></td><td>${CIR[d].map(id=>SPE[id][0]).join(' → ')}${D8N(d)}</td></tr>`).join('')+'</table><div class="m" style="margin-top:6px">微電腦控制器端子排 #1-1(由左至右)：7、0、8、0、10、0、11、0、12。7 與 8 共用第 1 顆 0；10 接第 2 顆 0；11 接第 3 顆 0，下排螺絲以跨接片短接；12 接第 4 顆 0，沒有現場線。同一端子的上、下排螺絲是同一個電節點。<br>D1–D4、D7 走線與兩顆測試鈕的位置為簡化模型，未經實機確認。</div>'}
+function wireTableS(){return `<table class="wt"><tr><th>DI</th><th>串聯元件(由控制板端子往 GND)</th></tr>`+Object.keys(CIR).map(d=>`<tr data-loc="${d}"><td><b>${d}</b></td><td>${CIR[d].map(id=>SPE[id][0]).join(' → ')}${D8N(d)}</td></tr>`).join('')+'</table><div class="m">6S排（圖面 #1-2 端子排）、A/H黃線、跨接片、共同0V線、第1～3顆0 是依實機取的名稱，PDF 沒有這樣標。</div><div class="m" style="margin-top:6px">微電腦控制器端子排 #1-1(由左至右)：7、0、8、0、10、0、11、0、12。7 與 8 共用第 1 顆 0；10 接第 2 顆 0；11 接第 3 顆 0，下排螺絲以跨接片短接；12 接第 4 顆 0，沒有現場線。同一端子的上、下排螺絲是同一個電節點。<br>D1–D4、D7 走線與兩顆測試鈕的位置為簡化模型，未經實機確認。</div>'}
 const pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv);
 function pvPlace(low){const vb=$('vctl').getBoundingClientRect().bottom,top=low&&vb>8&&vb<innerHeight/2?Math.round(vb+6):8;pv.style.top=low?top+'px':'auto';pv.style.bottom=low?'auto':'8px';pv.style.maxHeight=low?`calc(100vh - ${top+12}px)`:'calc(100vh - 20px)';pv.style.display='block'}
 const here=k=>[...document.querySelectorAll('#ckt [data-loc]')].filter(e=>e.dataset.loc===k);
@@ -571,11 +571,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('tr[data-loc]');i
  unpin();backY=scrollY;all.forEach(x=>x.classList.add('pin'));pv.style.display='none';
  const c=t.cells;{const p=$('ptx'),n1=c[0]?c[0].textContent:k,n2=c[2]?c[2].textContent:(t.closest('.wt')&&c[1]?c[1].textContent:'');p.textContent='';const a=document.createElement('span');a.className='pl';a.textContent='標示中';const b=document.createElement('b');b.textContent=n1;p.append(a,b);if(n2){const d=document.createElement('span');d.className='pd';d.textContent=n2;p.append(d)}}pin.style.display='flex';f.scrollIntoView({block:'center',behavior:'smooth'})});
 // ---- 保護測試台(往復式主機)：現場條件 → 保護接點 → 沿用原本的網路表模擬 ----
-const LABDEV=[['DH','63D高壓',(c,s)=>c.hp>=s.hp,1],['DL','63D低壓',(c,s)=>c.lp<=s.lp,0],['LP','63L泵集低壓',(c,s)=>c.lp<=s.l63,0],['OT','63Q油壓(H加熱後動作)',(c,s)=>LAB.tm.h>=s.hd||(!!LAB.lat.OT&&LAB.tm.h>s.hd*.5),1],['W26','26W防凍',(c,s)=>c.wt<=s.fr,0],['O1','51C1過載',(c,s)=>c.cur>=s.cur,1],['O2','51C2過載',(c,s)=>c.cur>=s.cur,1],['O49','49C內置保護',c=>c.t49,0]];
+const LABDEV=[['DH','63D高壓',(c,s)=>c.hp>=s.hp,1],['DL','63D低壓',(c,s)=>c.lp<=s.lp,0],['LP','63L泵集低壓',(c,s)=>c.lp<=s.l63,0],['OT','63Q油壓(H加熱後動作)',(c,s)=>LAB.tm.h>=s.hd||(!!LAB.lat.OT&&LAB.tm.h>s.hd*.5),1],['W26','26W防凍',(c,s)=>c.wt<=s.fr,0],['O1','51C1過載',(c,s)=>c.cur>=s.cur,1],['O2','51C2過載',(c,s)=>c.cur>=s.cur,1],['O49','49C內載式過電流器',c=>c.t49,0]];
 const LDN=Object.fromEntries(LABDEV.map(d=>[d[0],d[1]])),LDM=Object.fromEntries(LABDEV.map(d=>[d[0],d[3]]));
 const RFG={'R-22':{hp:19,lp:3.2,hp0:14,lp0:5.5},'R-134a':{hp:12,lp:1.2,hp0:8,lp0:2.5}};
 const LSL=[['hp','高壓',0,25,.5,'kgf/cm²G'],['lp','低壓',0,8,.1,'kgf/cm²G'],['oil','油壓差',0,4,.1,'kgf/cm²G'],['wt','冰水出水溫度',0,20,.1,'℃'],['cur','壓縮機電流',50,160,1,'% 額定']];
-// 額定電流(A)：PDF《乙級應檢人資料 ver 1.1.3》電氣單線圖(壓縮機 往復 90 A、螺旋 137 A；送風機 25.4 A；排煙機 1/2 Hp 2.1 A)
+// 額定電流(A)：PDF《乙級應檢人資料 ver 1.1.3》電氣單線圖(壓縮機 往復 90 A、螺旋 137 A；送風機 25.4 A；排煙機 1/2 Hp 2.1 A；往復式管路圖標 5 HP，以單線圖為準)
 // 51 整定內部仍以「% 額定」比較，畫面與輸入換算成安培。壓縮機的 51C 見到的電流：往復式(YY)每顆見半繞組 ÷2，螺旋式(Y-Δ)51C1 見相電流 ÷√3
 const RATED={r:{CT:5,WP:8.82,PP:8.82,CP:8.82,AH:25.4,EX:2.1,CMP:90},s:{CT:5,WP:14.3,PP:14.3,CP:14.3,AH:25.4,EX:2.1,CMP:137}};
 const mtk=()=>st.mt==='s'?'s':'r';
@@ -703,14 +703,14 @@ function labWhy(){const L=LAB,s=L.s,k=Object.keys(L.lat);
  return '停機，原因不在已建模的保護(用電表量測找斷點)'}
 function labPanel(){const L=LAB,c=L.c,S=L.set;
  const btn=LBTN;
- const rows=[['DH','63D 高壓 ≥','hp','kgf/cm²G'],['DL','63D 低壓 ≤','lp','kgf/cm²G'],['LP','63L 泵集低壓 ≤','l63','kgf/cm²G'],['OT','63Q 油壓差 ≤(OP 閉合，H 才通電)','oil','kgf/cm²G'],['HT','63Q 加熱器 H 動作時間','hd','秒'],['W26','26W 防凍 ≤','fr','℃'],['O1','51C1/51C2 過載 ≥','cur','A'],['O49','49C 內置保護','',''],['L1','23C 溫控 L1(水溫 > 才運轉)','tc','℃']];
+ const rows=[['DH','63D 高壓 ≥','hp','kgf/cm²G'],['DL','63D 低壓 ≤','lp','kgf/cm²G'],['LP','63L 泵集低壓 ≤','l63','kgf/cm²G'],['OT','63Q 油壓差 ≤(OP 閉合，H 才通電)','oil','kgf/cm²G'],['HT','63Q 加熱器 H 動作時間','hd','秒'],['W26','26W 防凍 ≤','fr','℃'],['O1','51C1/51C2 過載 ≥','cur','A'],['O49','49C 內載式過電流器','',''],['L1','23C 溫控 L1(水溫 > 才運轉)','tc','℃']];
  const stat=id=>{if(id==='OT'&&L.oilFail&&!L.lat.OT)return '<span class="trip">模擬油壓不足中</span>(點圖上 63Q 恢復)';if(id==='HT')return L.s.HT?'<span class="trip">加熱中 '+L.tm.h.toFixed(1)+' 秒</span>':'未通電';if(id==='L1')return c.wt>S.tc?'閉合(運轉)':'<b>打開(正常停機)</b>';
   const d=LABDEV.find(x=>x[0]===id),lat=L.lat[id]||(id==='O1'&&L.lat.O2);if(!lat)return '正常'+(id==='DL'&&L.pb?'(PB 跨接中)':'');
   return '<span class="trip">跳脫</span>'+(d[3]?(d[2](c,S)?'(手動復歸)':'(條件已正常，按「復歸」)'):'(自動復歸)')};
  return `<div class="lab"><b>保護測試台</b> <span class="m">冷媒(決定高、低壓動作點)</span> <div class="grp" style="grid-template-columns:repeat(2,1fr)">${['R-22','R-134a'].map(x=>btn('rf:'+x,x,L.rf===x)).join('')}</div>
 <h4>操作</h4><div class="grp">${btn('boot','啟動輔機＋風機')}${btn('on','按 ON')}${btn('off','按 OFF')}${btn('sCP','停冰水泵')}${btn('sWP','停冷卻水泵')}${btn('sAH','停送風機')}</div>
 <h4>保護測試</h4><div class="grp">${btn('emg',L.emg?'EMG 復位':'EMG 按下',L.emg)}${btn('pb','PB 泵集切換',L.pb)}${btn('t49','49C 測試鈕',c.t49)}${btn('rst','保護復歸')}${btn('clr','全部重設')}${btn('mute',LMUTE?'聲音：關':'聲音：開',!LMUTE)}</div>
-<h4>現場條件(放開滑桿後生效)</h4>${LSL.map(([k,n,a,b,p,u])=>k==='cur'?curRow(k,'data-lc','lv_',c[k],RATED.r.CMP,n):`<div><label>${n}　<input type="range" data-lc="${k}" min="${a}" max="${b}" step="${p}" value="${c[k]}"> <b id="lv_${k}">${c[k]}</b> ${u}</label></div>`).join('')}
+<h4>現場條件(放開滑桿後生效)</h4>${LSL.map(([k,n,a,b,p,u])=>k==='cur'?curRow(k,'data-lc','lv_',c[k],RATED.r.CMP,n):`<div class="cr"><label>${n}　<input type="range" data-lc="${k}" min="${a}" max="${b}" step="${p}" value="${c[k]}"> <b id="lv_${k}">${c[k]}</b> ${u}</label></div>`).join('')}
 <h4>保護元件(動作點可改)</h4><table>${rows.map(([id,n,k,u])=>`<tr><td>${n}</td><td>${k==='cur'?setIn('data-ls','cur',S.cur,relayA('CMP','r'))+'<br><span class="m">'+setTx(S.cur)+'</span>':k?`<input type="number" step="0.1" data-ls="${k}" value="${S[k]}"> ${u}`:'—'}</td><td>${stat(id)}</td></tr>`).join('')}</table>
 <details class="m" style="margin-top:6px"><summary>注意事項（預設假設與時序）</summary>復歸方式(手動或自動)、63L 動作點、過載整定值是預設假設，PDF 沒有規定，請依考場實機確認。<br>過載整定 = 額定電流 × 1.15～1.25 倍，預設取中值 1.20 倍(PDF 附表只寫「依設備容量設定」)。往復式壓縮機額定 90 A(YY 起動)，每顆 51C 只見半個繞組電流，整定 = 90 × 1.20 ÷ 2 = 54.0 A；電流滑桿的「% 額定」是壓縮機線電流占額定的比例，與整定欄位的「= % 額定」同一基準。實機測試不可短接保護開關強迫開機(評審表直接不及格)。<br>63Q 油壓開關是延時型：油壓差低於設定，OP 維持閉合，52C1 吸合後 H 通電加熱，滿動作時間 OT 才打開(實機依型號約 1～2 分鐘，以考場實機銘牌為準；測試台縮短為 8 秒，可改)；油壓正常則 OP 打開，H 不加熱。<br>時序依圖：2C1 1.1 秒、2C2 2 秒(Y-Y 與 20SU 依序通電)；3X2 通電而 52C1、52C2 未同時吸合超過 3 秒，2C3 鎖定異常；按 EMG，或停冰水泵、冷卻水泵、送風機等切斷 81 號線才能解除。<br>63D 低壓等自動復歸型：3X2 仍通電時，跳脫約 1.8 秒以上，即使條件恢復仍會 2C3 鎖定。<br>預設 63D 低壓動作點高於 63L(0.4)，降壓時 63D 先跳脫；要單獨看 63L 停機，把 63D 低壓動作點改到 0.4 以下。<br>保護跳脫後 3X2 仍通電時，2C3 會跟著鎖定(依接線如此)。解除順序：排除原因 → 保護復歸 → EMG 按下再復位 → 按 ON；保護未復歸就按 ON，約 3 秒後會再鎖定。<br>63Q 動作時間欄清空或 ≤0 回到預設 8 秒，0～1 之間取 1 秒。<br>運轉中插入 A/B 接錯造成跳動時，計時凍結在當時的值，不歸零。<br>只有「與正常對照」那一側跳 OT(本側未跳脫)時，按「保護復歸」才清得掉；點圖上 63Q 只會切換模擬油壓。<br>「停機原因」的優先序：跳動、保護跳脫＋2C3(並列)、63Q、2C3、運轉中、保護閂鎖(可並列)、EMG、未啟動、溫控；排除一項後請再看一次。</details></div>`}
 function drawLab(){if(!STN)stnInit();if(st.sec==='aux')return drawLabA();if(st.sec==='air')return drawLabX();if(st.sec==='spm')return drawLabD();if(!LAB)labInit();const L=LAB,r=L.r,S=SEC.main;st.ans=1;
@@ -804,7 +804,7 @@ function airPanel(){const X=LABX,s=STN.s;
 <h4>風門位置</h4><table>${dm.map(([k,n,no])=>`<tr><td>${n}(${no?'NC':'NO'})</td><td>${s[k]?(no?'開':'關'):(no?'關':'開')}</td><td class="m">${s[k]?'通電':'斷電'}</td></tr>`).join('')}</table>
 <h4>馬達</h4>${[['AH','送風機','O_AH'],['EX','排煙機','O_EX']].map(([k,n,id])=>`<div class="mrow"><div class="mh"><b>${n}</b><span>${OSCB('K_'+k)?'<span class="trip">反覆吸放(跳動)</span>':s['K_'+k]?'運轉':X.lat[id]?'<span class="trip">51 過載跳脫</span>':'停止'}</span></div>${curRow(k,'data-xc','lvx_',X.c[k],RATED[mtk()][k])}<div class="sr">51 過載整定 ≥ ${setIn('data-xs',k,X.set[k],RATED[mtk()][k])} <span class="m">${setTx(X.set[k])}</span></div></div>`).join('')}
 <div class="m">51 過載整定在各馬達列內設定(A)，超過即跳脫，手動復歸(點圖上 51 或按「保護復歸」)。整定 = 額定 × 1.15～1.25 倍，預設 1.20 倍。</div><div class="grp" style="grid-template-columns:repeat(2,1fr)">${LBTN('xprst','保護復歸')}</div>
-<details class="m" style="margin-top:6px"><summary>注意事項（推論與假設）</summary>偵煙復歸＝1→10 之間的常閉按鈕，是依電路推論(PDF 圖標為 OFF)，請依考場實機確認。復歸方式與整定值為預設假設。<br>額定電流取自電氣單線圖：送風機 25.4 A(10 Hp)、排煙機 2.1 A(1/2 Hp)。</details></div>`}
+<details class="m" style="margin-top:6px"><summary>注意事項（推論與假設）</summary>偵煙復歸＝1→10 之間的常閉按鈕，是依電路推論(PDF 圖標為 OFF)，請依考場實機確認。復歸方式與整定值為預設假設。<br>額定電流取自電氣單線圖：送風機 25.4 A(10 Hp)、排煙機 2.1 A(1/2 Hp)；排煙機在往復式管路圖標 5 HP，以電氣單線圖為準。</details></div>`}
 function drawLabX(){const r=STN.r,S=SEC.air;st.ans=1;
  $('mcard').style.display='';$('ckt').parentElement.style.display='';$('bT').style.display=$('bClr').style.display='';
  $('ct').textContent='空氣側防災測試電路圖';$('hint').textContent='點圖上元件操作：ON/OFF 送風機；偵煙復歸鈕解除排煙機自保；SD 煙霧感測器點一下＝煙霧出現，再點＝消失；FD 防火開關、47R 逆相點一下切換；51 過載點一下模擬跳脫，再點復歸。點圓點(線號)可量測，紅=220V、藍=0V。符號會隨狀態變化(按鈕按下畫成閉合、接點閉合畫出橋接線)；綠色符號=接點狀態與圖面常態不同(吸合、按下或動作)。';
@@ -830,7 +830,7 @@ function airClick(k){
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.xc){const b=$('lvx_'+t.dataset.xc);if(b)b.textContent=t.value}});
 // ---- 螺旋式主機(控制器 DI)測試台：DI 輸入燈號 + 各迴路串聯元件；D8 的流動開關、空調箱接點與輔機、空氣側連動 ----
 const D8N=d=>d==='D8'?' <span class="m">(PDF 標註文字為 CDFS、A/H、CHFS，不一定是串聯順序；實機量測 A/H 接點在下排 CHFS 端子與下排 A/H 端子之間，CDFS、CHFS 先後待確認。CDFS 與 CHFS 之間的量測點讀值決定兩者哪個是答案，本模擬依目前假設順序；若實機順序相反，判讀對調。該點在實機是否有可量端子未確認)</span>':'';
-const DIM={D1:'高壓 63HP',D2:'低壓 63LP',D3:'馬達過載 51C1',D4:'逆相 47R',D5:'內置保護 49C',D6:'低油位',D7:'防凍 26W',D8:'流動開關、空調箱連鎖',D9:'故障回授(跨接片短接)',D10:'遙控開機(開路＝本地控制)'};
+const DIM={D1:'高壓 63HP（圖標 61HP）',D2:'低壓 63LP（圖標 61LP）',D3:'馬達過載 51C1',D4:'逆相 47R',D5:'內恆溫器保護 49C',D6:'低油位',D7:'防凍 26W',D8:'流動開關、空調箱連鎖',D9:'故障回授(跨接片短接)',D10:'遙控開機(開路＝本地控制)'};
 function diNat(id){const D=DIB,c=D.c,S=D.set,m={S_HP:!(c.hp>=S.hp),S_LP:!(c.lp<=S.lp),S_51:!(c.cur>=S.cur),S_47R:!LABA.rev,S_T49:!D.t49,S_49C:!D.hot,S_TLO:!D.tlo,S_LO:!D.lo,S_26W:!(c.wt<=S.fr),S_CHFS:!!STN.s.K_CP,S_CDFS:!!STN.s.K_WP,S_AH:!!STN.s.K_AH,S_RM:D.rm};return id in m?m[id]:true}
 const diClosed=id=>STN.stk.has(id)?true:STN.flt.has(id)?false:DIB.force.has(id)?false:diNat(id);
 const diOn=d=>CIR[d].every(diClosed);
