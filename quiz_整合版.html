@@ -19,8 +19,8 @@ circle.sy.pressed{stroke:#7c3aed;stroke-width:4}.dmi text{font:700 14px system-u
 .ft .gm .c3{grid-column:3;grid-row:1;justify-self:end}.ft .gm .c1{grid-column:1;grid-row:2}.ft .gm .c2{grid-column:2/4;grid-row:2;justify-self:end}.ft .gm .c2::before{content:'整定 ≥ '}
 .ft .g23 tr{grid-template-columns:1fr 1fr auto}.ft .g23 .c3{grid-column:2;grid-row:1;white-space:normal}.ft .g23 .c4{grid-column:3;grid-row:1}.ft .g23 .c1{grid-column:1;grid-row:2}.ft .g23 .c2{grid-column:2/4;grid-row:2}
 .ft p{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ft p span{white-space:nowrap}.lab .ft input[type=number]{width:56px;font-size:16px}}
-.mh{display:flex;align-items:center;min-height:40px;font-size:17px;font-weight:700;cursor:pointer;text-align:left}
-.card[data-off]:not(.shopen)>:not(.mh){display:none!important}#mcard[data-off]{max-height:none}#ct,#bMc,#tcard>summary{display:none!important}
+.chd{display:flex;align-items:center;min-height:40px;font-size:17px;font-weight:700;cursor:pointer;text-align:left}
+.card[data-off]:not(.shopen)>:not(.chd){display:none!important}#mcard[data-off]{max-height:none}#ct,#bMc,#tcard>summary{display:none!important}
 .card details>summary{list-style:none;font-size:17px;font-weight:700;padding:6px 0;cursor:pointer}.card details>summary::-webkit-details-marker{display:none}
 .card details>summary::before{content:'▸ '}.card details[open]>summary::before{content:'▾ '}
 </style>
@@ -720,7 +720,7 @@ function stnRun(pr,rs,label){if(label!=='boot')flash(pr);const L=LAB,A=LABA,X=LA
  const nowL={...L.lat,...A.lat,...X.lat},nm2=k=>LDN[k]||AIRDN[k]||auxDN(k);
  const tr=Object.keys(nowL).filter(k=>!ol[k]).map(nm2),cr=Object.keys(ol).filter(k=>!nowL[k]).map(nm2);
  STN.chg={};Object.keys(r.s).forEach(k=>{if(!!r.s[k]!==!!old[k])STN.chg[k]=r.s[k]?'on':'off'});snd(tr.length?'trip':cr.length?'rst':on.length?'pull':off.length?'drop':'tick');
- const t=[label,tr.length&&'⚠ 跳脫：'+tr.join('、'),cr.length&&'復歸：'+cr.join('、'),on.length&&'吸合：'+on.join(' '),off.length&&'釋放：'+off.join(' ')].filter(Boolean);
+ const t=[typeof label==='function'?label(r,old):label,tr.length&&'⚠ 跳脫：'+tr.join('、'),cr.length&&'復歸：'+cr.join('、'),on.length&&'吸合：'+on.join(' '),off.length&&'釋放：'+off.join(' ')].filter(Boolean);
  STN.log.unshift('#'+(++STN.n)+'　'+t.join('　→　'));STN.log=STN.log.slice(0,15)}
 const labInit=rf=>stnInit(rf),labRun=(pr,rs,label)=>stnRun(pr,rs===true?'main':rs,label);
 // ---- 故障注入：斷路(接點不通、線圈/負載斷路、保險絲熔斷)或接點黏住(焊死閉合)；可多個同時存在 ----
@@ -909,7 +909,7 @@ function airEl(id){const X=LABX;
  if(id==='ON_AH')return stnRun({ON_AH:true},false,'按 送風機 ON');
  if(id==='OFF_AH')return stnRun({OFF_AH:false},false,'按 送風機 OFF');
  if(id==='DRST'){if(!X.smoke)X.sd=false;return stnRun({},false,X.smoke?'煙霧未消失，偵煙器復歸無效':'按偵煙器復歸，SD 接點回復')}
- if(id==='OFF_EX')return stnRun({OFF_EX:false},false,'按「排煙機 OFF」(1→10 常閉鈕)，排煙機 88EX 自保解除');
+ if(id==='OFF_EX')return stnRun({OFF_EX:false},false,(r,o)=>'按「排煙機 OFF」(1→10 常閉鈕)，'+(r.s.K_EX?(X.sd?'偵煙器尚未復歸，排煙機仍在運轉':'排煙機仍在運轉'):o.K_EX?'排煙機 88EX 自保解除':'排煙機原本就沒有運轉'));
  if(id==='SDo'||id==='SDc'){X.smoke=!X.smoke;if(X.smoke)X.sd=true;return stnRun({},false,X.smoke?'煙霧感測器 SD 動作(NO 接點閉合、NC 接點打開)':'煙霧消失，偵煙器仍保持動作，需按偵煙器復歸')}
  if(id==='FD'){X.fd=!X.fd;return stnRun({},false,X.fd?'FD 防火開關動作(NC 接點打開)':'FD 防火開關復位')}
  if(id==='R47B'){X.rev=!X.rev;return stnRun({},false,X.rev?'電源改為逆相序，空氣側 47R 動作(T 側中斷)':'電源改回正相序，47R 復歸')}
@@ -1087,6 +1087,27 @@ function fitRight(){const s=rp.style;if(innerWidth<960){s.maxHeight=s.overscroll
 {const d2=draw;draw=function(){d2();const k=[st.area,st.mt,st.sec,st.mode].join();if(k!==rpKey){rpKey=k;rp.scrollTop=0}fitRight()}}
 {const n1=newQ;newQ=function(t){n1(t);rp.scrollTop=0}}
 addEventListener('scroll',fitRight,{passive:true});addEventListener('resize',fitRight);
+// 改完數值的那一下點擊／換欄要算數：數值立即生效，重畫延到點擊完成後。
+// 打字途中不重畫；重畫後游標放回原欄位並全選(數字欄程式聚焦時游標在最前面，不全選會接在舊值前)
+{const d3=draw;let hold=false,pend=false,press=false,typing=null;
+ const NUM='#right input[type=number]',FD='#right details.ft,#right details.m';
+ const fk=d=>d.dataset.dk||d.querySelector('summary').textContent;
+ draw=function(){if(hold||(typing&&typing.isConnected&&document.activeElement===typing)){pend=true;return}pend=false;
+  const a=document.activeElement,key=a&&a.matches(NUM)&&Object.entries(a.dataset)[0];
+  const q=key&&`#right input[data-${key[0]}="${key[1]}"]`,i=q?[...document.querySelectorAll(q)].indexOf(a):-1;
+  const was=new Map([...document.querySelectorAll(FD)].map(d=>[fk(d),d.open]));
+  d3();
+  document.querySelectorAll(FD).forEach(d=>{const k=fk(d);if(!was.has(k))return;d.open=was.get(k);if(d.dataset.dk)DOPEN[k]=d.open});
+  if(q&&!a.isConnected){const n=document.querySelectorAll(q)[i];if(n){n.focus({preventScroll:true});n.select()}}};
+ const release=()=>{hold=false;if(pend)draw()};
+ addEventListener('input',e=>{if(e.target.matches(NUM))typing=e.target},true);
+ addEventListener('focusout',e=>{if(e.target!==typing)return;setTimeout(()=>{if(document.activeElement!==typing)typing=null;if(!press)release()})},true);
+ addEventListener('mousedown',()=>{press=true},true);
+ addEventListener('mouseup',()=>{press=false;setTimeout(release)},true);
+ addEventListener('change',e=>{if(!e.target.matches(NUM))return;typing=null;hold=true;if(!press)setTimeout(release)},true);
+ addEventListener('click',()=>{hold=false},true);
+ // 折疊標題要等瀏覽器開合完才重畫，否則開合到已被換掉的舊元素上
+ addEventListener('click',e=>{if(!pend)return;if(e.target.closest('summary'))setTimeout(release);else draw()})}
 rp.addEventListener('toggle',fitRight,true);rp.addEventListener('click',()=>requestAnimationFrame(fitRight));fitRight();
 </script>
 
@@ -1095,9 +1116,9 @@ const note=document.querySelector('#left>.m');if(note)cards[0].append(note);
 const key=c=>c.id||(c.querySelector('#ct')?'ck':c.querySelector('#q')?'q':'st');
 const sync=()=>{const bench=/故障注入/.test(E('q').textContent);cards.forEach(c=>{const k=key(c),off=c.dataset.off;
 const n=k==='ck'?E('ct').textContent.split('與各迴路')[0]:k==='tcard'?'線號對照表':k==='mcard'?'量測區'+(off?'　'+E('read').textContent:''):k==='q'?(bench?'故障注入與操作':'作答區'):(bench?'目前狀態':'故障情境');
-const h=c.querySelector(':scope>.mh'),s=(off?'▸ ':'▾ ')+n;if(h.textContent!==s)h.textContent=s;h.setAttribute('aria-expanded',String(!off))})};
+const h=c.querySelector(':scope>.chd'),s=(off?'▸ ':'▾ ')+n;if(h.textContent!==s)h.textContent=s;h.setAttribute('aria-expanded',String(!off))})};
 const open=k=>{const c=cards.find(c=>key(c)===k);if(c&&c.dataset.off){delete c.dataset.off;sync()}};
-cards.forEach(c=>{const h=document.createElement('div');h.className='mh';h.setAttribute('role','button');h.tabIndex=0;c.prepend(h);if(c.id==='tcard'){c.open=true;c.dataset.off='1'}
+cards.forEach(c=>{const h=document.createElement('div');h.className='chd';h.setAttribute('role','button');h.tabIndex=0;c.prepend(h);if(c.id==='tcard'){c.open=true;c.dataset.off='1'}
 h.onclick=e=>{e.preventDefault();if(c.dataset.off)delete c.dataset.off;else c.dataset.off='1';sync();if(!c.dataset.off)draw()};h.onkeydown=e=>{if(e.key==='Enter')h.click()}});
 document.addEventListener('click',e=>{if(e.target.closest('#goq'))open('q');if(e.target.closest('#tbl'))open('ck')},true);
 new MutationObserver(sync).observe(document.body,{childList:true,subtree:true,characterData:true});sync()})()</script>
